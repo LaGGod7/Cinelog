@@ -1,0 +1,12 @@
+  0 films, 1 reviews
+  25 films, 134 reviews
+  50 films, 300 reviews
+  75 films, 539 reviews
+  100 films, 824 reviews
+  125 films, 1030 reviews
+
+shield layers: {'ml': True, 'dl': False, 'rnn': True, 'semantic': True, 'warn_thresholds': {'ml': 0.40559497229702357, 'fused': 0.4016467644123496}, 'caches': {'automata': {'size': 128, 'capacity': 128, 'hits': 1104, 'misses': 150, 'evictions': 22, 'hit_rate': 0.8804}, 'plot_tfidf': {'size': 150, 'capacity': 256, 'hits': 1104, 'misses': 150, 'evictions': 0, 'hit_rate': 0.8804}, 'plot_embeddings': {'size': 64, 'capacity': 64, 'hits': 1104, 'misses': 150, 'evictions': 86, 'hit_rate': 0.8804}}, 'ml_meta': {'trained_on': 'IMDB_reviews.json', 'n_reviews': 150000, 'thr_low': 0.36884825764412366, 'thr_high': 0.6254006158883544, 'test': {'roc_auc': 0.7721653300960127, 'pr_auc': 0.5597106842880629, 'recall_at_10pct_false_blur': 0.4081888972619945, 'f1_at_thr_high': 0.4894015861571738, 'caught': 0.42627480532529516, 'wrongly_blurred': 0.10876525049753397, 'n': 15538, 'pos_rate': 0.25621058051229245}, 'seconds': 194, 'thresholds': 'tuned per review length'}, 'space_fitted': True, 'rnn_meta': {'weight': 0.0, 'tuned': True, 'active': False, 'auc': {'ml_only': 0.8249262391650513, 'rnn_only': 0.7556912128691862, 'blend': 0.8241962700274672}, 'auc_gain_95ci': [-0.005060716560467601, 0.0035548883653741883]}}
+all reviews            n= 1254  spoilers: blurred 52.7%, moderators 14.1%, label 17.3%   clean: blurred 11.2%, moderators 8.1%, label 15.9%
+1-6 sentences          n=  232  spoilers: blurred 43.3%, moderators 26.7%, label 6.7%   clean: blurred 7.4%, moderators 8.4%, label 5.0%
+7-17 sentences         n=  708  spoilers: blurred 41.6%, moderators 15.6%, label 19.5%   clean: blurred 8.3%, moderators 6.5%, label 15.7%
+18+ sentences          n=  314  spoilers: blurred 68.2%, moderators 9.3%, label 17.1%   clean: blurred 23.8%, moderators 12.4%, label 28.6%

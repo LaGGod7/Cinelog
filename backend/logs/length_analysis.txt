@@ -1,0 +1,8 @@
+layers: {'ml': True, 'rnn': True, 'semantic': True} rnn weight: 0.0
+  0 films, 1 reviews, mean scan 520.3 ms
+  50 films, 242 reviews, mean scan 98.5 ms
+  100 films, 513 reviews, mean scan 97.6 ms
+  150 films, 960 reviews, mean scan 85.8 ms
+  200 films, 1421 reviews, mean scan 86.1 ms
+  250 films, 1884 reviews, mean scan 89.2 ms
+saved 2272 reviews to logs/length_signals.npz; scan time mean 92.4 ms, p95 284.8 ms

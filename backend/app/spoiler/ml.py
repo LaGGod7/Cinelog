@@ -53,6 +53,25 @@ class MLBundle:
         dense = np.vstack([self.space.review_features(s, ctx) for s in sentences])
         return self.predict(list(sentences), dense)
 
+    def predict_review(self, text: str, sentences: Sequence[str], sent_feats: np.ndarray, has_plot: bool):
+        """Review and per-sentence probabilities in ONE call, reusing the sentence features the shield's retrieval step
+        already computed (same numbers as predict_one + predict_sentences, without hashing every sentence twice more)."""
+        from app.spoiler.retrieval import RetrievalSpace
+        agg = RetrievalSpace.aggregate
+        dense = [agg(sent_feats, len(text.split()), has_plot)]
+        dense += [agg(sent_feats[i:i + 1], len(s.split()), has_plot) for i, s in enumerate(sentences)]
+        p = self.predict([text, *sentences], np.vstack(dense))
+        return float(p[0]), p[1:]
+
+    def thresholds_for(self, n_sentences: int):
+        """(low, high) for a review of this many sentences: per-length thresholds from ml.tune_length when present."""
+        bl = self.__dict__.get("_by_length")
+        if not bl:
+            return self.thr_low, self.thr_high
+        edges, lows, highs = bl
+        k = next((i for i, e in enumerate(edges) if n_sentences <= e), len(edges))
+        return lows[k], highs[k]
+
     def _feature_names(self) -> np.ndarray:
         """sklearn rebuilds this ~300k-word array on every call (0.5 s); build it once."""
         names = self.__dict__.get("_names")
@@ -64,6 +83,7 @@ class MLBundle:
     def __getstate__(self):
         d = dict(self.__dict__)
         d.pop("_names", None)  # derived; keeps the saved bundle small
+        d.pop("_by_length", None)  # comes from shield_thresholds.json, not the model file
         return d
 
     def top_words(self, text: str, k: int = 5) -> List[str]:
@@ -101,6 +121,12 @@ class MLBundle:
             if 0 < lo < hi < 1:
                 self.thr_low, self.thr_high = lo, hi
                 self.meta = {**self.meta, "thresholds": "tuned"}
+                bl = t.get("by_length")
+                if bl and len(bl["thr_high"]) == len(bl["thr_low"]) == len(bl["edges"]) + 1 and \
+                        all(0 < a < b < 1 for a, b in zip(bl["thr_low"], bl["thr_high"])):
+                    self.__dict__["_by_length"] = (tuple(int(e) for e in bl["edges"]), tuple(map(float, bl["thr_low"])),
+                                                   tuple(map(float, bl["thr_high"])))
+                    self.meta = {**self.meta, "thresholds": "tuned per review length"}
                 return True
         except (OSError, ValueError, KeyError, TypeError):
             pass

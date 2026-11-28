@@ -88,6 +88,7 @@ class ScanResult:
     p_ml: Optional[float] = None
     model: str = "rules"
     warn: bool = False      # not blurred, not for moderators, but scored above the recall-targeted cut-off: readers see a 'possible spoilers' label
+    hard: float = 0.0       # strongest hard evidence (writer tag, plot term, confirmed spoiler, semantic match); used by evaluation
 
 
 def _or(*ps: float) -> float:
@@ -287,9 +288,11 @@ class SpoilerShield:
         ml_review = 0.0
         sent_ml = np.zeros(n)
         if ml_model is not None:
-            lo, hi = ml_model.thr_low, ml_model.thr_high
-            p = ml_model.predict_one(text, ctx)
-            sent_p = ml_model.predict_sentences(sents, ctx)
+            lo, hi = ml_model.thresholds_for(n) if hasattr(ml_model, "thresholds_for") else (ml_model.thr_low, ml_model.thr_high)
+            if hasattr(ml_model, "predict_review"):
+                p, sent_p = ml_model.predict_review(text, sents, feats, ctx.plot is not None)
+            else:   # stand-in models in tests
+                p, sent_p = ml_model.predict_one(text, ctx), ml_model.predict_sentences(sents, ctx)
             model_name = "rules+rag+ml"
             dense_r = None
             if rnn_model is not None:
@@ -378,7 +381,8 @@ class SpoilerShield:
         segs = [Segment(i, s, e, text[s:e], blurred[i], round(float(risk_i[i]), 3), reasons[i])
                 for i, (s, e) in enumerate(spans)]
         warn = bool(((warn_thr is not None and p_warn is not None and p_warn >= warn_thr) or sem_warn) and not uncertain and not any(blurred) and not force_blur)
-        return ScanResult(text, segs, round(float(final), 3), uncertain, p_ml, model_name, warn)
+        hard_ev = max([rule[i] for i in range(n) if hard[i]] or [0.0])
+        return ScanResult(text, segs, round(float(final), 3), uncertain, p_ml, model_name, warn, round(float(hard_ev), 3))
 
     def _best_passages(self, sents: Sequence[str], ctx: FilmCtx, info: FilmInfo) -> List[str]:
         S = self.space.vec(sents)

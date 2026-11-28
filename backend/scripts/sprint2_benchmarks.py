@@ -72,7 +72,8 @@ def bench_scan(model_dir: str, n=200):
         sh.scan(r, info)
         times.append((time.perf_counter() - s) * 1000)
     st = sh.status()
-    layers = ", ".join(k for k in ("ml", "rnn", "semantic") if st.get(k)) or "rules only"
+    active = {"ml": st.get("ml"), "rnn": st.get("rnn") and getattr(sh.rnn, "weight", 0) > 0, "semantic": st.get("semantic")}
+    layers = ", ".join(k for k, on in active.items() if on) or "rules only"
     print(f"\nNFR02 (time) spoiler scan: {n} reviews of 2-12 sentences, layers: {layers}")
     print(f"  mean = {statistics.mean(times):.1f} ms   p50 = {pct(times, 50):.1f} ms   p95 = {pct(times, 95):.1f} ms"
           f"   target <= 20 ms per review   -> {'PASS' if statistics.mean(times) <= 20 else 'NOT MET'}")

@@ -69,5 +69,53 @@
         "clean_flagged": 0.2975557917109458
       }
     }
+  },
+  "by_length": {
+    "edges": [
+      6,
+      17
+    ],
+    "thr_high": [
+      0.4903,
+      0.6584,
+      0.682
+    ],
+    "thr_low": [
+      0.36874302714499224,
+      0.530956476454276,
+      0.5977342960906096
+    ],
+    "blur_fpr": 0.1,
+    "ask_fpr": 0.08,
+    "test": {
+      "all reviews": {
+        "n": 1254,
+        "spoilers_blurred": 0.5271565495207667,
+        "spoilers_to_moderators": 0.14057507987220447,
+        "clean_blurred": 0.11158342189160468,
+        "clean_to_moderators": 0.07970244420828905
+      },
+      "1-6 sentences": {
+        "n": 232,
+        "spoilers_blurred": 0.43333333333333335,
+        "spoilers_to_moderators": 0.26666666666666666,
+        "clean_blurred": 0.07425742574257425,
+        "clean_to_moderators": 0.07920792079207921
+      },
+      "7-17 sentences": {
+        "n": 708,
+        "spoilers_blurred": 0.4155844155844156,
+        "spoilers_to_moderators": 0.15584415584415584,
+        "clean_blurred": 0.08303249097472924,
+        "clean_to_moderators": 0.06498194945848375
+      },
+      "18+ sentences": {
+        "n": 314,
+        "spoilers_blurred": 0.6821705426356589,
+        "spoilers_to_moderators": 0.09302325581395349,
+        "clean_blurred": 0.23783783783783785,
+        "clean_to_moderators": 0.12432432432432433
+      }
+    }
   }
 }

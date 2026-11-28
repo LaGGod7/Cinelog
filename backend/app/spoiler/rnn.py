@@ -105,6 +105,10 @@ class RNNScorer:
             if not t:
                 return False
             lo, hi, w = float(t["thr_low"]), float(t["thr_high"]), float(t["rnn_weight"])
+            gain = t.get("auc_gain_95ci")
+            if gain and float(gain[0]) <= 0:
+                # the 95% interval of the blend's AUC gain includes zero: no proven benefit, so do not pay ~25 ms per review
+                w = 0.0
             if 0 < lo < hi < 1 and 0 <= w <= 1:
                 self.thr_low, self.thr_high, self.weight = lo, hi, w
                 self.meta = {**self.meta, "thresholds": "tuned", "deployed": {"auc": t.get("auc_test"), "gain_95ci": t.get("auc_gain_95ci")}}
