@@ -86,7 +86,16 @@ class Settings:
     workers: int = field(default_factory=lambda: int(os.getenv("WORKERS", "4")))
     queue_capacity: int = field(default_factory=lambda: int(os.getenv("QUEUE_CAPACITY", "256")))
     model_dir: str = field(default_factory=lambda: os.getenv("MODEL_DIR", "models"))
-    use_dl: bool = field(default_factory=lambda: _b("USE_DL", False))  # the ONNX cross-encoder; off until it beats the ML model
+    use_dl: bool = field(default_factory=lambda: _b("USE_DL", False))
+    # optional AI second opinion on uncertain reviews (off by default; see app/clients/ai_judge.py)
+    ai_review_enabled: bool = field(default_factory=lambda: _b("AI_REVIEW_ENABLED", False))
+    ai_review_provider: str = field(default_factory=lambda: os.getenv("AI_REVIEW_PROVIDER", "gemini").lower())
+    ai_review_api_key: str = field(default_factory=lambda: os.getenv("AI_REVIEW_API_KEY", ""))
+    ai_review_model: str = field(default_factory=lambda: os.getenv("AI_REVIEW_MODEL", ""))
+    ai_review_base_url: str = field(default_factory=lambda: os.getenv("AI_REVIEW_BASE_URL", "https://api.groq.com/openai/v1"))
+    ai_review_per_minute: float = field(default_factory=lambda: float(os.getenv("AI_REVIEW_PER_MINUTE", "12")))
+    ai_review_timeout: float = field(default_factory=lambda: float(os.getenv("AI_REVIEW_TIMEOUT", "10")))
+    ai_review_min_confidence: float = field(default_factory=lambda: float(os.getenv("AI_REVIEW_MIN_CONFIDENCE", "0.7")))  # the ONNX cross-encoder; off until it beats the ML model
     # who may tell us the real client address (X-Forwarded-For): loopback + private networks (dev proxy, docker, nginx)
     trusted_proxies: list = field(default_factory=lambda: os.getenv(
         "TRUSTED_PROXIES", "127.0.0.0/8,::1/128,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16").split(","))

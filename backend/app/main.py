@@ -18,6 +18,7 @@ from .clients.wikipedia import WikipediaClient
 from .config import Settings
 from .db import Database
 from .models import User, UserRole
+from .clients.ai_judge import AIJudge
 from .scheduler.pool import BATCH, Job, WorkerPool
 from .security import CSRF_COOKIE, SESSION_COOKIE, TokenBucket, client_ip, hash_password
 from .services import jobs
@@ -74,6 +75,7 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
     st.shield = SpoilerShield(settings.model_dir, use_dl=settings.use_dl)
     st.mailer = Mailer(settings)
     st.tmdb = TMDBClient(settings.tmdb_api_key, settings.tmdb_rate) if settings.tmdb_api_key else None
+    st.ai_judge = AIJudge.from_settings(settings)  # None unless AI_REVIEW_ENABLED=1 (and a key is set)
     st.wiki = WikipediaClient()
     st.hub = PollHub()
     st.sync_status = {"running": False, "synced": 0, "errors": 0}
@@ -129,8 +131,11 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
 
     @app.get("/health")
     def health():
-        return {"ok": True, "queue": len(st.pool.queue), "jobs": st.pool.stats, "films_indexed": st.search.size,
-                "shield": st.shield.status()}
+        out = {"ok": True, "queue": len(st.pool.queue), "jobs": st.pool.stats, "films_indexed": st.search.size,
+               "shield": st.shield.status()}
+        if st.ai_judge is not None:
+            out["ai_review"] = st.ai_judge.status()
+        return out
 
     @app.on_event("startup")
     def _startup() -> None:

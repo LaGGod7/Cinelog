@@ -11,13 +11,29 @@ from ..clients.tmdb import TMDBError
 from ..models import Film, FilmPlot, Outbox, Poll, Review, User
 from ..scheduler.pool import BATCH, USER, Job
 from .catalog import set_plot, upsert_tmdb_film
+from .ai_review import ai_second_opinion, needs_ai
 from .reviews import scan_review
 
 log = logging.getLogger("cinelog.jobs")
 
 
 def submit_scan(app, review_id: int) -> None:
-    app.state.pool.submit(Job(f"scan:{review_id}", lambda: scan_review(app, review_id), USER, max_retries=3))
+    app.state.pool.submit(Job(f"scan:{review_id}", lambda: _scan_then_ai(app, review_id), USER, max_retries=3))
+
+
+def _scan_then_ai(app, review_id: int) -> None:
+    scan_review(app, review_id)
+    if getattr(app.state, "ai_judge", None) is None:   # the default: behaviour exactly as before
+        return
+    try:
+        if needs_ai(app, review_id):
+            submit_ai_check(app, review_id)
+    except Exception as exc:  # noqa: BLE001 - an add-on: never fail (and so re-run) the scan job because of it
+        log.warning("could not queue the AI second opinion for review %s: %s", review_id, exc)
+
+
+def submit_ai_check(app, review_id: int) -> None:
+    app.state.pool.submit(Job(f"ai:{review_id}", lambda: ai_second_opinion(app, review_id), BATCH, max_retries=3))
 
 
 def queue_emails(db, users: Iterable[User], subject: str, body: str) -> List[int]:
