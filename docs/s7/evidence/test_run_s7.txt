@@ -1,0 +1,5 @@
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_spoiler_rnn.py:31: could not import 'torch': No module named 'torch'
+207 passed, 1 skipped, 828 warnings in 68.25s (0:01:08)

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineLog Test Lab</title><style>
+*{box-sizing:border-box}
+:root{--ink:#111c26;--mut:#4a5a68;--line:#dfe5ea;--bg:#f5f7f9;--stage:#eef1f4;--or:#d9480f;--tl:#0f766e;--tlbg:#e6f6f4;--gr:#2f8f5b;--grbg:#e7f5ec;--rd:#c0392b;--rdbg:#fdecea;--am:#b7791f;--ambg:#fdf4e1;--pu:#6d4fc2;--con:#14212b;
+--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:Consolas,"SF Mono",ui-monospace,Menlo,monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);padding:18px}
+.wrap{max-width:980px;margin:auto}
+h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+h1 b{color:var(--or);font-size:32px;font-weight:800}
+.lead{margin:6px 0 14px;color:#2c3a47}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}
+.tabs button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font:600 14.5px var(--sans);color:var(--ink);cursor:pointer;white-space:nowrap}
+.tabs button i{font:700 12px var(--mono);color:var(--or);font-style:normal;margin-right:6px}
+.tabs button.on{background:var(--con);color:#fff;border-color:var(--con)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:20px;font-weight:800}
+.card p{margin:0 0 10px;color:#2c3a47}
+.lab{font:700 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:14px 0 8px}
+.chip{display:inline-block;font:700 11.5px var(--mono);border:1.5px solid #5bb8ae;background:var(--tlbg);color:var(--tl);border-radius:999px;padding:2px 9px;margin:0 5px 5px 0}
+.chip.r{border-color:#e08a7d;background:var(--rdbg);color:var(--rd)}
+.chip.g{border-color:#cfd6dd;background:#f1f3f5;color:var(--mut)}
+.stage{background:var(--stage);border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 12px;align-items:center}
+.play{background:var(--or);color:#fff;border:0;border-radius:9px;padding:9px 16px;font:700 15px var(--sans);cursor:pointer}
+.sec{background:#fff;color:var(--ink);border:1.5px solid var(--con);border-radius:9px;padding:8px 15px;font:600 15px var(--sans);cursor:pointer}
+.con{background:var(--con);color:#dfe8ef;border-radius:12px;padding:12px 14px;font:13.5px/1.6 var(--mono);min-height:96px;white-space:pre-wrap;word-break:break-word}
+.con .ok{color:#7fe0a6}.con .no{color:#ff9f8e}.con .am{color:#ffd27a}.con .dim{color:#8fa1b0}
+.req{border-left:3px solid #cfd6dd;padding:4px 0 4px 12px;margin:8px 0;transition:.3s}
+.req b{font:700 13px var(--mono);margin-right:6px}
+.req.hit{border-left-color:var(--or);background:#fff4ee}
+.pick{display:flex;flex-wrap:wrap;gap:7px}
+.pick button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font:600 13.5px var(--sans);color:var(--ink);cursor:pointer}
+.pick button.on{background:var(--con);color:#fff;border-color:var(--con)}
+.pick.m button{border-radius:9px;font:700 12.5px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+td.m{font:700 13px var(--mono);white-space:nowrap}
+.k{display:inline-block;font:700 10.5px var(--mono);border-radius:5px;padding:1px 6px;margin-right:3px;color:#fff}
+.PK{background:var(--con)}.FK{background:var(--tl)}.UQ{background:var(--pu)}.CK{background:var(--am)}.TR{background:var(--or)}
+.foot{color:var(--mut);font-size:13px;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.two{grid-template-columns:1fr}body{padding:12px}h1{font-size:21px}h1 b{font-size:27px}}
+
+.gates{display:flex;align-items:stretch;gap:0;min-width:500px;position:relative}
+.node{flex:1 1 0;min-width:0;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 5px;text-align:center;transition:.25s;position:relative;z-index:1}
+.node b{display:block;font-size:13.5px}.node small{display:block;color:var(--mut);font-size:11.5px;line-height:1.3}
+.node em{display:block;font:700 11.5px var(--mono);font-style:normal;margin-top:6px;color:var(--mut);min-height:16px}
+.node.pass{border-color:var(--gr);background:var(--grbg)}.node.pass em{color:var(--gr)}
+.node.fail{border-color:var(--rd);background:var(--rdbg)}.node.fail em{color:var(--rd)}
+.node.skip{opacity:.38}
+.arr{flex:none;width:14px;display:flex;align-items:center;justify-content:center;color:#9aa7b3;font-weight:700}
+.st{display:inline-block;font:800 14px var(--mono);border-radius:7px;padding:3px 10px;color:#fff;margin-bottom:8px}
+.s2{background:var(--gr)}.s4{background:var(--rd)}.s5{background:var(--pu)}.s0{background:#9aa7b3}
+.why{margin-top:12px;border-left:3px solid var(--or);background:#fff4ee;padding:8px 12px;border-radius:0 8px 8px 0;min-height:42px}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 16px;min-width:90px;text-align:center}.tile b{display:block;font:800 22px var(--sans)}.tile b.o{color:var(--or)}.tile small{color:var(--mut);font-size:12.5px}.spd{display:inline-flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden}.spd button{background:#fff;border:0;border-right:1px solid var(--line);padding:8px 13px;font:600 14px var(--sans);cursor:pointer;color:var(--ink)}.spd button:last-child{border-right:0}.spd button.on{background:var(--con);color:#fff}.fly{color:var(--or);font-weight:600;font-size:14px}.node.now{border-color:var(--or);box-shadow:0 0 0 3px #ffd9c7}.node.now em{color:var(--or)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.rq{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 8px;cursor:pointer;transition:.15s}
+.rq b{font:700 12.5px var(--mono);color:var(--or);display:block}.rq small{font-size:12px;color:var(--mut);line-height:1.25;display:block}
+.rq.on{background:var(--con);border-color:var(--con)}.rq.on b{color:#ffb38a}.rq.on small{color:#dfe8ef}
+.flow{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr;gap:4px;align-items:stretch;min-width:600px}
+.box{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;opacity:.35;transition:.35s}
+.box.on{opacity:1;border-color:var(--tl);background:var(--tlbg)}
+.box h5{margin:0 0 5px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.box div{font:700 12.5px var(--mono);line-height:1.5;word-break:break-word}
+.ar{display:flex;align-items:center;justify-content:center;color:#9aa7b3;font-weight:700}
+.tl{position:relative;margin:6px 0 0 8px;padding-left:22px;border-left:3px solid var(--line)}
+.ev{position:relative;margin-bottom:14px}
+.ev:before{content:"";position:absolute;left:-31px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--tl);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--tl)}
+.ev.todo:before{background:#fff;box-shadow:0 0 0 1.5px var(--or)}
+.ev b{font:700 12.5px var(--mono);color:var(--or);margin-right:8px}.ev small{display:block;color:var(--mut)}
+.stt{display:inline-block;font:700 11px var(--mono);border-radius:999px;padding:1px 9px}
+.stt.w{background:var(--ambg);color:var(--am);border:1px solid #e3c98d}.stt.n{background:#f1f3f5;color:var(--mut);border:1px solid #cfd6dd}
+@media(max-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+.bs{display:inline-block;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:2px 10px;border:1.5px solid currentColor;margin:0 6px 4px 0;white-space:nowrap;vertical-align:1px}
+.bs.b{color:#2f8f5b}.bs.p{color:#b7791f}.bs.l{color:#1d6fb8}.bs.f{color:#c0392b}
+.stleg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 14px;color:#4a5a68;font-size:13.5px}
+.mx td.c{text-align:center;cursor:pointer;min-width:62px}.mx td.c span{display:inline-block;width:26px;height:26px;border-radius:7px;line-height:26px;font:800 12px var(--mono);color:#fff}
+.mx .p span{background:#2f8f5b}.mx .m span{background:#7fb89a}.mx .f span{background:#c0392b}.mx .l span{background:#fff;color:#1d6fb8;border:2px dashed #1d6fb8;line-height:22px;width:22px;height:22px}.mx .n span{background:transparent;color:#c3ccd4}
+.mx td.c.sel span{outline:3px solid var(--con);outline-offset:2px}
+.run{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.run .box h5{margin:0 0 4px}
+.vd{font:800 20px var(--sans);padding:10px 14px;border-radius:10px;margin-top:12px;display:none}
+.vd.ok{display:block;background:var(--grbg);color:#1f6b42}.vd.bad{display:block;background:var(--rdbg);color:#8a2a1f}
+.gl{display:grid;grid-template-columns:220px 1fr 150px;gap:10px 14px;align-items:center;font-size:14px;margin:6px 0}
+.gb{position:relative;height:22px;border-radius:6px;background:var(--stage)}
+.gb i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transition:width .9s}
+.gb u{position:absolute;top:-4px;bottom:-4px;width:3px;background:#14212b;border-radius:2px}
+.gb s{position:absolute;top:6px;height:10px;width:3px;background:#9aa7b3;border-radius:2px;text-decoration:none}
+@media(max-width:620px){.run{grid-template-columns:1fr 1fr}.gl{grid-template-columns:1fr}}
+.bar{height:12px;border-radius:6px;background:var(--stage);overflow:hidden;display:flex;min-width:120px}.bar i{display:block;height:100%}</style></head><body><div class="wrap">
+<h1><b>CineLog</b> Test lab</h1>
+<p class="lead">What we test, how, and what actually happened. The <b>Coverage map</b> shows which kinds of test each requirement has. The <b>Test runner</b> replays real cases from the suite with their input, expected and actual result, including the ones that failed first. <b>Targets</b> compares measured numbers with the requirement targets. Most tests pass; the spoiler accuracy target is not met yet and load, soak and security tests are still planned.</p>
+<div class="tiles"><div class="tile"><b>207</b><small>tests pass</small></div><div class="tile"><b>0</b><small>failing</small></div><div class="tile"><b>93%</b><small>line coverage</small></div><div class="tile"><b>41</b><small>Gate 3 engine tests</small></div><div class="tile"><b class="o">3</b><small>targets not met</small></div></div>
+<div class="tabs" id="tabs"><button data-t="cv" class="on"><i>01</i>Coverage map</button><button data-t="tr"><i>02</i>Test runner</button><button data-t="tg"><i>03</i>Targets</button></div>
+
+<div id="p-cv" class="card">
+<h2>Coverage map</h2>
+<div class="stleg"><span><span class="bs b">P</span>passes</span><span><span class="bs b" style="color:#7fb89a">M</span>passes with a mock</span><span><span class="bs f">F</span>target not met</span><span><span class="bs l">Planned</span>next sprint</span></div>
+<div style="overflow-x:auto"><table class="mx" id="mx"></table></div>
+<div class="why" id="mwhy">Pick a cell to see the tests behind it.</div>
+</div>
+
+<div id="p-tr" class="card" style="display:none">
+<h2>Test runner</h2><p>Filter by engine and type, pick a test and run it. Tests marked with a red dot failed when first written; the run shows the failure and then the retest after the fix.</p>
+<div class="pick" id="fe"></div><div class="pick" id="ft" style="margin-top:6px"></div>
+<div class="pick m" id="tl" style="margin-top:10px"></div>
+<div class="stage" style="margin-top:12px"><div class="run" id="run"></div><div class="vd" id="vd"></div></div>
+<div class="btns"><button class="play" id="go">&#9654; Run test</button></div>
+<div class="lab">pytest</div><div class="con" id="con"></div>
+</div>
+
+<div id="p-tg" class="card" style="display:none">
+<h2>Targets against actual</h2><p>The black mark is the target, the bar is the measured value and the grey mark is the value before the Sprint 2 changes. Green bars meet the target, red bars do not.</p>
+<div id="gl"></div>
+<div class="btns"><button class="play" id="ga">&#9654; Animate</button></div>
+<h2 style="margin-top:18px">Spoiler results by review length (1,254 real reviews)</h2><p>Long reviews are where most clean reviews get wrongly blurred, and short ones are where most spoilers slip through.</p>
+<div style="overflow-x:auto"><table id="lt"></table></div>
+</div>
+<div class="foot">CineLog · Mini Project, Theme 01 · Role based management · Guide: Prof. Vijay B · Source: pytest run at commit e67e2c9 (01 Dec 2026), scripts/sprint2_benchmarks.py, backend/logs/eval_real_reviews_after.txt and adversarial_after.txt.</div>
+</div>
+<script>const DATA={"T": ["Normal", "Negative", "Boundary", "Concurrency / state", "Speed / accuracy"], "R": [["FR-01", "Sign in", {"Normal": ["p", "TC-E4-01"], "Negative": ["p", "TC-E4-02, TC-E4-05"], "Boundary": ["p", "TC-E4-03"]}], ["FR-02", "Role permissions", {"Normal": ["p", "test_rbac_matrix_deny_by_default"], "Negative": ["p", "TC-E4-04, TC-E4-07, TC-E4-08"]}], ["FR-03", "Audit log", {"Negative": ["p", "TC-E2-04"]}], ["FR-04", "Search and suggestions", {"Normal": ["p", "TC-E1-01, TC-E1-10, TC-E1-12, TC-E1-13"], "Boundary": ["p", "TC-E1-02, TC-E1-14"], "Speed / accuracy": ["p", "PT-01"]}], ["FR-05", "TMDB catalogue", {"Normal": ["m", "TC-E3-07, TC-E3-08 (mock TMDB)"], "Negative": ["m", "test_clients_jobs 429 retry (mock)"]}], ["FR-06/07", "Diary and ratings", {"Normal": ["p", "test_diary_watchlist_aspects_and_taste"], "Boundary": ["p", "test_diary_rejects_future_and_pre_cinema_dates"]}], ["FR-08", "Spoiler scan", {"Normal": ["p", "TC-E1-04, TC-E1-05"], "Negative": ["p", "TC-E1-06, TC-E1-07"], "Boundary": ["p", "TC-E1-03, TC-E1-08, TC-E1-09, TC-E1-11"], "Speed / accuracy": ["f", "PT-02 pass, AT-02 fail"]}], ["FR-09/11", "Review and moderation", {"Normal": ["p", "test_three_reports_hide_and_moderator_flow"], "Concurrency / state": ["p", "TC-E2-03, compare-and-swap"]}], ["FR-12/14", "Clubs and voting", {"Normal": ["p", "TC-E2-01"], "Negative": ["p", "TC-E2-02, TC-E4-08"], "Concurrency / state": ["p", "TC-E2-06, TC-E2-07"]}], ["FR-15", "Notifications", {"Normal": ["m", "test_phase5 mailbox (stub mail)"], "Negative": ["p", "TC-E3-03 retry then failed"]}], ["FR-16", "Input checks", {"Negative": ["p", "TC-E4-06"], "Boundary": ["p", "TC-E2-05"]}], ["FR-17", "Live poll counts", {"Normal": ["p", "TC-E4-09"], "Speed / accuracy": ["l", "two-browser 2 s timing"]}], ["FR-18/20", "Feed, suggestions, strikes", {"Normal": ["p", "test_follow_feed_and_similarity"], "Negative": ["p", "test_three_strikes_mute_*"]}], ["NFR-03/05", "Load and soak", {"Concurrency / state": ["p", "TC-E3-05 (100 jobs)"], "Speed / accuracy": ["l", "Locust 100 users, 1-hour soak"]}], ["NFR-06/08", "Security scan, usability", {"Negative": ["l", "OWASP ZAP"], "Normal": ["l", "5-user session"]}]], "C": [["TC-E1-01", "E1", "Normal", "FR-04", "26 titles, user types \"dark\"", "10 films, most popular first", "10 ids, in popularity order", "", ""], ["TC-E1-02", "E1", "Boundary", "FR-04", "Prefix \"zz\", then \"DRI\"", "[] and a case-insensitive match", "[] and [1]", "", ""], ["TC-E1-04", "E1", "Normal", "FR-08", "\"Great film. Mara dies in the burning tower. Lovely score.\"", "Only the middle sentence blurred, risk 0.7 or more", "[shown, BLURRED, shown], risk 0.95", "", ""], ["TC-E1-06", "E1", "Negative", "FR-08", "Spoiler with a hidden zero-width space: \"burn​ing tower\"", "Still blurred", "risk 0.95, blurred", "risk 0.15, spoiler shown", "d9a8ecf"], ["TC-E1-07", "E1", "Negative", "FR-08", "Spoiler with a no-break space", "Still blurred", "risk 0.95, blurred", "risk 0.54, not blurred", "d9a8ecf"], ["TC-E1-08", "E1", "Boundary", "FR-08", "Empty text, only spaces, only emoji", "No crash, nothing blurred", "No crash, nothing blurred", "", ""], ["TC-E1-11", "E1", "Boundary", "FR-08", "\"Loved it.Dr. Crowe is great! ...\"", "4 correct sentences", "4 correct sentences", "\"Loved it.Dr.\" kept as one sentence", "a3601ad"], ["TC-E1-12", "E1", "Normal", "FR-04", "Search a word shared by 3 old films and a new TMDB release", "New release in the results", "New release shown in a reserved place", "New release hidden", "22bacd1"], ["TC-E2-01", "E2", "Normal", "FR-14", "Member votes, then votes again", "200, then 409 already voted", "200, 409", "", ""], ["TC-E2-03", "E2", "Concurrency / state", "FR-13", "Cancel an open poll by a path the state machine does not allow", "409, state unchanged", "409, still open", "", ""], ["TC-E2-05", "E2", "Boundary", "FR-16", "Review of 9 characters (minimum 10)", "400 naming the field text", "400 \"text: ...\"", "422 with a nested list", "c19b0c7"], ["TC-E2-06", "E2", "Concurrency / state", "FR-14", "20 threads, same member, same poll, same moment", "One 200, nineteen 409, one row", "1 x 200, 19 x 409, 1 row", "", ""], ["TC-E2-07", "E2", "Concurrency / state", "NFR-04", "100 members vote at once", "100 votes, no duplicates", "100 = 100", "", ""], ["TC-E3-01", "E3", "Normal", "FR-05", "3 BATCH jobs, then 1 USER job, one worker", "USER job runs first", "user-0, batch-0, batch-1, batch-2", "", ""], ["TC-E3-02", "E3", "Boundary", "NFR-05", "Queue size 2, a third job", "Refused within 1 s, 2 kept", "QueueFull, 2 kept", "", ""], ["TC-E3-03", "E3", "Negative", "FR-15", "A job that always fails, 3 retries", "4 tries, then in the failed list", "4 tries, 1 failed", "", ""], ["TC-E3-04", "E3", "Boundary", "NFR-05", "Cache of 2, add a third film", "Oldest film evicted and counted", "film-2 evicted, evictions 1", "No eviction counter", "18d5554"], ["TC-E3-05", "E3", "Concurrency / state", "NFR-05", "8 threads add 100 jobs, 4 workers", "Each job runs once, none lost", "100 unique, 0 failed", "", ""], ["TC-E4-02", "E4", "Negative", "FR-01", "Wrong password 6 times in a minute", "Refused with 429", "401, 401, 401, 401, 429", "", ""], ["TC-E4-03", "E4", "Boundary", "FR-01", "5th and 6th attempt, then 12 s later", "5 allowed, 6th refused, then allowed", "as expected", "", ""], ["TC-E4-04", "E4", "Negative", "FR-02", "No cookie, then a Viewer opens the admin page", "401, then 403", "401, 403", "", ""], ["TC-E4-05", "E4", "Negative", "FR-01", "Altered token, garbage token", "401 for both", "401, 401", "", ""], ["TC-E4-06", "E4", "Negative", "FR-16", "Body \"{not json\"", "400 with a message, no stack trace", "400", "422", "c19b0c7"], ["TC-E4-07", "E4", "Negative", "FR-02", "POST without the CSRF header", "403", "403", "", ""]], "G": [["Search speed (PT-01)", "95% within 100 ms", "95% within 0.005 ms", 0.005, 100, "ms", "low", 100, "p", null], ["Spoiler scan time (PT-02)", "at most 20 ms", "14.8 ms average", 14.8, 20, "ms", "low", 55, "p", 49.9], ["Spoiler reviews blurred (AT-02)", "at least 85%", "52.7% (+14.1% to moderators)", 52.7, 85, "%", "high", 100, "f", null], ["Clean reviews wrongly blurred (AT-02)", "at most 10%", "11.2%", 11.2, 10, "%", "low", 20, "f", 17.0], ["Disguised spoilers caught, set A", "most caught or flagged", "28 of 67 (42%)", 42, 85, "%", "high", 100, "f", null], ["Clean tricky reviews shown, set A", "most shown", "32 of 34 (94%)", 94, 90, "%", "high", 100, "p", null]], "L": [["1 to 6 sentences", 232, 43.3, 7.4], ["7 to 17 sentences", 708, 41.6, 8.3], ["18 or more", 314, 68.2, 23.8]], "gh": "https://github.com/LaGGod7/Cinelog/commit/"};
+const $=id=>document.getElementById(id);const {T,R,C,G,L}=DATA;
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['cv','tr','tg'].forEach(t=>$('p-'+t).style.display=t===b.dataset.t?'':'none');if(b.dataset.t==='tg')anim()});
+const SN={p:'Pass',m:'Pass with mock',f:'Target not met',l:'Planned'},SC={p:'b',m:'b',f:'f',l:'l'};
+// coverage
+$('mx').innerHTML='<tr><th>Requirement</th>'+T.map(t=>`<th style="text-align:center">${t}</th>`).join('')+'</tr>'+R.map((r,i)=>'<tr><td><b>'+r[0]+'</b> '+r[1]+'</td>'+T.map((t,j)=>{const v=r[2][t];return `<td class="c ${v?v[0]:'n'}" data-i="${i}" data-j="${j}"><span>${v?(v[0]==='l'?'':v[0].toUpperCase()):'·'}</span></td>`}).join('')+'</tr>').join('');
+document.querySelectorAll('#mx td.c').forEach(td=>td.onclick=()=>{document.querySelectorAll('#mx td.c').forEach(x=>x.classList.remove('sel'));td.classList.add('sel');const r=R[+td.dataset.i],t=T[+td.dataset.j],v=r[2][t];
+ $('mwhy').innerHTML=v?`<b>${r[0]} ${r[1]} · ${t}</b><br>${v[1]} <span class="bs ${SC[v[0]]}">${SN[v[0]]}</span>`:`<b>${r[0]} · ${t}</b><br>No test of this kind: not needed for this requirement, or covered by another column.`});
+// runner
+let fe='All',ft='All',cur=0,tm=[];
+$('fe').innerHTML=['All','E1','E2','E3','E4'].map(e=>`<button data-v="${e}" class="${e==='All'?'on':''}">${e}</button>`).join('');
+$('ft').innerHTML=['All','Normal','Negative','Boundary','Concurrency / state'].map(e=>`<button data-v="${e}" class="${e==='All'?'on':''}">${e}</button>`).join('');
+['fe','ft'].forEach(id=>document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));if(id==='fe')fe=b.dataset.v;else ft=b.dataset.v;list()}));
+const vis=c=>(fe==='All'||c[1]===fe)&&(ft==='All'||c[2]===ft);
+function list(){const v=C.map((c,i)=>i).filter(i=>vis(C[i]));if(!v.includes(cur))cur=v[0]??0;
+ $('tl').innerHTML=v.map(i=>`<button data-i="${i}" class="${i===cur?'on':''}">${C[i][0]}${C[i][7]?' <b style="color:#c0392b">●</b>':''}</button>`).join('')||'<em>No test matches.</em>';
+ document.querySelectorAll('#tl button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;list()});show(false)}
+function box(h,t,on){return `<div class="box ${on?'on':''}"><h5>${h}</h5><div>${t}</div></div>`}
+function show(a){tm.forEach(clearTimeout);tm=[];const c=C[cur];if(!c)return;
+ const cells=[['Test',`<b>${c[0]}</b> · ${c[1]} · ${c[2]}<br>${c[3]}`],['Input',c[4]],['Expected',c[5]],['Actual',c[7]?`<span style="color:#c0392b">First run: ${c[7]}</span><br><span style="color:#1f6b42">After <a href="${DATA.gh+c[8]}" target="_blank">${c[8]}</a>: ${c[6]}</span>`:c[6]]];
+ $('run').innerHTML=cells.map((x,i)=>box(x[0],x[1],!a)).join('');$('vd').className='vd';
+ const name='tests/'+(/E1-1[2-4]|E3-0[78]/.test(c[0])?'test_tmdb_freshness':'test_sprint2_engines')+'.py::test_'+c[0].toLowerCase().replace(/-/g,'_');
+ if(!a){$('con').innerHTML=`<span class="dim">$ pytest -k ${c[0].toLowerCase().replace(/-/g,'_')} -v</span>`;return}
+ const bx=document.querySelectorAll('#run .box');bx.forEach((b,i)=>tm.push(setTimeout(()=>b.classList.add('on'),i*550)));
+ let log=`<span class="dim">$ pytest -k ${c[0].toLowerCase().replace(/-/g,'_')} -v</span>\n`;
+ if(c[7]){tm.push(setTimeout(()=>{$('con').innerHTML=log+`${name} <span class="no">FAILED</span>  (${c[7]})\n<span class="dim">... fix ${c[8]} ...</span>`;$('vd').className='vd bad';$('vd').textContent='Failed first: '+c[7]},1700));
+  tm.push(setTimeout(()=>{$('con').innerHTML=log+`${name} <span class="no">FAILED</span>  (${c[7]})\n<span class="dim">... fix ${c[8]} ...</span>\n${name} <span class="ok">PASSED</span>\n<span class="ok">1 passed</span>`;$('vd').className='vd ok';$('vd').textContent='Pass after the fix: '+c[6]},3300))}
+ else tm.push(setTimeout(()=>{$('con').innerHTML=log+`${name} <span class="ok">PASSED</span>\n<span class="ok">1 passed</span>`;$('vd').className='vd ok';$('vd').textContent='Pass: '+c[6]},1700))}
+$('go').onclick=()=>show(true);list();
+// targets
+$('gl').innerHTML=G.map((g,i)=>`<div class="gl"><div><b>${g[0]}</b><br><small style="color:var(--mut)">target ${g[1]}</small></div><div class="gb"><i id="gi${i}" style="width:0;background:${g[8]==='p'?'#2f8f5b':'#c0392b'}"></i><u style="left:${100*g[4]/g[7]}%"></u>${g[9]!=null?`<s style="left:${100*g[9]/g[7]}%"></s>`:''}</div><div>${g[2]} <span class="bs ${SC[g[8]]}">${g[8]==='p'?'Met':'Not met'}</span></div></div>`).join('');
+function anim(){G.forEach((g,i)=>{const el=$('gi'+i);el.style.width='0';setTimeout(()=>el.style.width=Math.max(1,100*Math.min(g[3],g[7])/g[7])+'%',60+i*150)})}
+$('ga').onclick=anim;
+$('lt').innerHTML='<tr><th>Review length</th><th>Reviews</th><th>Spoiler reviews blurred</th><th>Clean reviews wrongly blurred</th></tr>'+L.map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td><td><div class="bar"><i style="width:${l[2]}%;background:${l[2]>=85?'#2f8f5b':'#b7791f'}"></i></div><small>${l[2]}%</small></td><td><div class="bar"><i style="width:${l[3]*4}%;background:${l[3]<=10?'#2f8f5b':'#c0392b'}"></i></div><small>${l[3]}%</small></td></tr>`).join('');
+</script></body></html>
