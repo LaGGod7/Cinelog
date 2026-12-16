@@ -1,0 +1,6 @@
+# HTTPS in front of the Docker setup (NFR-06). Caddy gets and renews a Let's Encrypt certificate by itself when
+# CINELOG_DOMAIN is a real domain pointing at this server; with "localhost" it uses its own local certificate.
+{$CINELOG_DOMAIN:localhost} {
+	encode gzip
+	reverse_proxy frontend:80
+}

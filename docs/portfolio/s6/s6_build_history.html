@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineLog Build History</title><style>
+*{box-sizing:border-box}
+:root{--ink:#111c26;--mut:#4a5a68;--line:#dfe5ea;--bg:#f5f7f9;--stage:#eef1f4;--or:#d9480f;--tl:#0f766e;--tlbg:#e6f6f4;--gr:#2f8f5b;--grbg:#e7f5ec;--rd:#c0392b;--rdbg:#fdecea;--am:#b7791f;--ambg:#fdf4e1;--pu:#6d4fc2;--con:#14212b;
+--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:Consolas,"SF Mono",ui-monospace,Menlo,monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);padding:18px}
+.wrap{max-width:980px;margin:auto}
+h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+h1 b{color:var(--or);font-size:32px;font-weight:800}
+.lead{margin:6px 0 14px;color:#2c3a47}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}
+.tabs button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font:600 14.5px var(--sans);color:var(--ink);cursor:pointer;white-space:nowrap}
+.tabs button i{font:700 12px var(--mono);color:var(--or);font-style:normal;margin-right:6px}
+.tabs button.on{background:var(--con);color:#fff;border-color:var(--con)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:20px;font-weight:800}
+.card p{margin:0 0 10px;color:#2c3a47}
+.lab{font:700 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:14px 0 8px}
+.chip{display:inline-block;font:700 11.5px var(--mono);border:1.5px solid #5bb8ae;background:var(--tlbg);color:var(--tl);border-radius:999px;padding:2px 9px;margin:0 5px 5px 0}
+.chip.r{border-color:#e08a7d;background:var(--rdbg);color:var(--rd)}
+.chip.g{border-color:#cfd6dd;background:#f1f3f5;color:var(--mut)}
+.stage{background:var(--stage);border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 12px;align-items:center}
+.play{background:var(--or);color:#fff;border:0;border-radius:9px;padding:9px 16px;font:700 15px var(--sans);cursor:pointer}
+.sec{background:#fff;color:var(--ink);border:1.5px solid var(--con);border-radius:9px;padding:8px 15px;font:600 15px var(--sans);cursor:pointer}
+.con{background:var(--con);color:#dfe8ef;border-radius:12px;padding:12px 14px;font:13.5px/1.6 var(--mono);min-height:96px;white-space:pre-wrap;word-break:break-word}
+.con .ok{color:#7fe0a6}.con .no{color:#ff9f8e}.con .am{color:#ffd27a}.con .dim{color:#8fa1b0}
+.req{border-left:3px solid #cfd6dd;padding:4px 0 4px 12px;margin:8px 0;transition:.3s}
+.req b{font:700 13px var(--mono);margin-right:6px}
+.req.hit{border-left-color:var(--or);background:#fff4ee}
+.pick{display:flex;flex-wrap:wrap;gap:7px}
+.pick button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font:600 13.5px var(--sans);color:var(--ink);cursor:pointer}
+.pick button.on{background:var(--con);color:#fff;border-color:var(--con)}
+.pick.m button{border-radius:9px;font:700 12.5px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+td.m{font:700 13px var(--mono);white-space:nowrap}
+.k{display:inline-block;font:700 10.5px var(--mono);border-radius:5px;padding:1px 6px;margin-right:3px;color:#fff}
+.PK{background:var(--con)}.FK{background:var(--tl)}.UQ{background:var(--pu)}.CK{background:var(--am)}.TR{background:var(--or)}
+.foot{color:var(--mut);font-size:13px;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.two{grid-template-columns:1fr}body{padding:12px}h1{font-size:21px}h1 b{font-size:27px}}
+
+.gates{display:flex;align-items:stretch;gap:0;min-width:500px;position:relative}
+.node{flex:1 1 0;min-width:0;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 5px;text-align:center;transition:.25s;position:relative;z-index:1}
+.node b{display:block;font-size:13.5px}.node small{display:block;color:var(--mut);font-size:11.5px;line-height:1.3}
+.node em{display:block;font:700 11.5px var(--mono);font-style:normal;margin-top:6px;color:var(--mut);min-height:16px}
+.node.pass{border-color:var(--gr);background:var(--grbg)}.node.pass em{color:var(--gr)}
+.node.fail{border-color:var(--rd);background:var(--rdbg)}.node.fail em{color:var(--rd)}
+.node.skip{opacity:.38}
+.arr{flex:none;width:14px;display:flex;align-items:center;justify-content:center;color:#9aa7b3;font-weight:700}
+.st{display:inline-block;font:800 14px var(--mono);border-radius:7px;padding:3px 10px;color:#fff;margin-bottom:8px}
+.s2{background:var(--gr)}.s4{background:var(--rd)}.s5{background:var(--pu)}.s0{background:#9aa7b3}
+.why{margin-top:12px;border-left:3px solid var(--or);background:#fff4ee;padding:8px 12px;border-radius:0 8px 8px 0;min-height:42px}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 16px;min-width:90px;text-align:center}.tile b{display:block;font:800 22px var(--sans)}.tile b.o{color:var(--or)}.tile small{color:var(--mut);font-size:12.5px}.spd{display:inline-flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden}.spd button{background:#fff;border:0;border-right:1px solid var(--line);padding:8px 13px;font:600 14px var(--sans);cursor:pointer;color:var(--ink)}.spd button:last-child{border-right:0}.spd button.on{background:var(--con);color:#fff}.fly{color:var(--or);font-weight:600;font-size:14px}.node.now{border-color:var(--or);box-shadow:0 0 0 3px #ffd9c7}.node.now em{color:var(--or)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.rq{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 8px;cursor:pointer;transition:.15s}
+.rq b{font:700 12.5px var(--mono);color:var(--or);display:block}.rq small{font-size:12px;color:var(--mut);line-height:1.25;display:block}
+.rq.on{background:var(--con);border-color:var(--con)}.rq.on b{color:#ffb38a}.rq.on small{color:#dfe8ef}
+.flow{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr;gap:4px;align-items:stretch;min-width:600px}
+.box{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;opacity:.35;transition:.35s}
+.box.on{opacity:1;border-color:var(--tl);background:var(--tlbg)}
+.box h5{margin:0 0 5px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.box div{font:700 12.5px var(--mono);line-height:1.5;word-break:break-word}
+.ar{display:flex;align-items:center;justify-content:center;color:#9aa7b3;font-weight:700}
+.tl{position:relative;margin:6px 0 0 8px;padding-left:22px;border-left:3px solid var(--line)}
+.ev{position:relative;margin-bottom:14px}
+.ev:before{content:"";position:absolute;left:-31px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--tl);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--tl)}
+.ev.todo:before{background:#fff;box-shadow:0 0 0 1.5px var(--or)}
+.ev b{font:700 12.5px var(--mono);color:var(--or);margin-right:8px}.ev small{display:block;color:var(--mut)}
+.stt{display:inline-block;font:700 11px var(--mono);border-radius:999px;padding:1px 9px}
+.stt.w{background:var(--ambg);color:var(--am);border:1px solid #e3c98d}.stt.n{background:#f1f3f5;color:var(--mut);border:1px solid #cfd6dd}
+@media(max-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+.bs{display:inline-block;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:2px 10px;border:1.5px solid currentColor;margin:0 6px 4px 0;white-space:nowrap;vertical-align:1px}
+.bs.b{color:#2f8f5b}.bs.p{color:#b7791f}.bs.l{color:#1d6fb8}
+.stleg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 14px;color:#4a5a68;font-size:13.5px}
+.rail{display:flex;gap:0;overflow-x:auto;padding:6px 2px 10px}
+.cm{flex:none;width:86px;text-align:center;cursor:pointer;position:relative}
+.cm:before{content:"";position:absolute;top:15px;left:0;right:0;height:3px;background:var(--line);z-index:0}
+.cm:first-child:before{left:50%}.cm:last-child:before{right:50%}
+.dot{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;margin:0 auto 6px;background:#fff;border:3px solid var(--tl);display:flex;align-items:center;justify-content:center;font:800 10px var(--mono);color:var(--tl);transition:.2s}
+.cm.k-fix .dot{border-color:var(--rd);color:var(--rd)}.cm.k-test .dot{border-color:var(--am);color:var(--am)}
+.cm.k-docs .dot{border-color:#9aa7b3;color:#6b7a87}.cm.k-perf .dot{border-color:var(--pu);color:var(--pu)}
+.cm small{display:block;font:700 11px var(--mono);color:var(--mut)}.cm em{display:block;font-style:normal;font-size:11px;color:var(--mut)}
+.cm.on .dot{background:var(--con);color:#fff;border-color:var(--con);transform:scale(1.15)}
+.cm.dim{opacity:.25}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:14px}.kv b{font:700 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding-top:2px}
+.ba{display:grid;grid-template-columns:1fr 30px 1fr;gap:8px;align-items:stretch;margin-top:12px}
+.ba div{border-radius:10px;padding:9px 12px;font:600 13.5px var(--sans)}.ba .bf{background:var(--rdbg);color:#8a2a1f}.ba .af{background:var(--grbg);color:#1f6b42}.ba span{display:flex;align-items:center;justify-content:center;font-weight:800;color:#9aa7b3}
+.bar{height:12px;border-radius:6px;background:var(--stage);overflow:hidden;display:flex}.bar i{display:block;height:100%}
+</style></head><body><div class="wrap">
+<h1><b>CineLog</b> Build history</h1>
+<p class="lead">How the code actually grew, commit by commit, on the shared GitHub repository. Pick a commit to see which engine and requirement it served, the test that proves it and what changed before and after. The <b>Defect replay</b> tab follows each bug from the test that found it to the fix and the retest. Most of the system is built and tested; the parts still being finished are marked.</p>
+<div class="tiles"><div class="tile"><b>21</b><small>commits on main</small></div><div class="tile"><b>207</b><small>tests pass</small></div><div class="tile"><b>93%</b><small>line coverage</small></div><div class="tile"><b class="o">7</b><small>defects fixed in Sprint 2</small></div><div class="tile"><b>2</b><small>branches</small></div></div>
+<div class="stleg"><span><span class="bs b">Built</span>in the code and tested</span><span><span class="bs p">In progress</span>works, still being finished</span><span><span class="bs l">Planned</span>next sprint</span></div>
+<div class="tabs" id="tabs"><button data-t="tl" class="on"><i>01</i>Commit timeline</button><button data-t="df"><i>02</i>Defect replay</button><button data-t="ow"><i>03</i>Owners and checkers</button></div>
+
+<div id="p-tl" class="card">
+<h2>Commit timeline</h2><p>Colours show the kind of change: <b style="color:#0f766e">feature</b>, <b style="color:#c0392b">fix</b>, <b style="color:#b7791f">test first</b>, <b style="color:#6d4fc2">performance</b>, <b style="color:#6b7a87">evidence</b>. Filter by engine:</p>
+<div class="pick" id="ef"></div>
+<div class="stage" style="margin-top:12px"><div class="rail" id="rail"></div></div>
+<div class="btns"><button class="play" id="go">&#9654; Replay history</button><button class="sec" id="nx">Next commit &rarr;</button></div>
+<div class="card" style="margin:0" id="det"></div>
+<div class="lab">git log</div><div class="con" id="con"></div>
+</div>
+
+<div id="p-df" class="card" style="display:none">
+<h2>Defect replay</h2><p>Each defect found in Sprint 2, from the test that showed it to the commit that fixed it and the retest.</p>
+<div class="pick m" id="dp"></div>
+<div class="stage" style="margin-top:12px"><div class="flow" id="dflow"></div></div>
+<div class="btns"><button class="play" id="dgo">&#9654; Play</button></div>
+<div class="why" id="dwhy"></div>
+</div>
+
+<div id="p-ow" class="card" style="display:none">
+<h2>Owners and checkers</h2><p>Every engine has an owner who builds it and a second member who checks it. Bars show how many commits touched each engine.</p>
+<div style="overflow-x:auto"><table id="own"></table></div>
+<p style="margin-top:10px">Commits are pushed from one shared account and an AI coding assistant helped write and test many changes. The owner answers for each change in their engine; checker sign-offs are still being completed.</p>
+</div>
+<div class="foot">CineLog · Mini Project, Theme 01 · Role based management · Guide: Prof. Vijay B · Source: git history of github.com/LaGGod7/Cinelog (main), docs/sprint2 evidence and the test suite run on 01 Dec 2026.</div>
+</div>
+<script>const DATA={"c": [{"h": "222c581", "d": "15 Nov", "k": "feat", "e": ["E1", "E2", "E3", "E4"], "t": "Base version of the whole system", "why": "First working version of all four engines, the 36-table schema, the React front end and the trained spoiler models.", "req": ["FR-01..FR-20"], "def": "", "files": 197, "add": 92049, "rem": 0, "tests": "phase suites (pytest)", "before": "nothing in the repository", "after": "4 engines working end to end", "st": "b"}, {"h": "d2608f6", "d": "22 Nov", "k": "test", "e": ["E1", "E2", "E3", "E4"], "t": "Gate 3 engine test register", "why": "31 partial tests TC-E1 to TC-E4, one per engine behaviour named in S5.", "req": ["FR-04", "FR-08", "FR-14", "FR-02"], "def": "", "files": 3, "add": 653, "rem": 0, "tests": "TC-E1-01..11, TC-E2-01..06, TC-E3-01..06, TC-E4-01..08", "before": "no per-engine register", "after": "31 tests, 3 mistakes in our own tests found (T-01..03)", "st": "b"}, {"h": "d9a8ecf", "d": "22 Nov", "k": "fix", "e": ["E1"], "t": "Unicode clean-up before the spoiler scan", "why": "A zero-width space inside a plot word hid the spoiler from the scan.", "req": ["FR-08"], "def": "DEF-07, DEF-08", "files": 3, "add": 44, "rem": 2, "tests": "TC-E1-06, 07, 09", "before": "risk 0.15, spoiler shown", "after": "risk 0.95, blurred", "st": "b"}, {"h": "c19b0c7", "d": "22 Nov", "k": "fix", "e": ["E4", "E2"], "t": "400 for invalid input, as S4.3 says", "why": "The framework returned 422 with a nested list; the design and the front end expect 400 with the field name.", "req": ["FR-16"], "def": "DEF-09", "files": 15, "add": 67, "rem": 43, "tests": "TC-E2-05, TC-E4-06", "before": "422, nested error list", "after": "400 'text: String should have at least 10 characters'", "st": "b"}, {"h": "18d5554", "d": "22 Nov", "k": "feat", "e": ["E3", "E1"], "t": "Cache eviction counters on /health", "why": "The soak test for NFR-05 needs to see if caches thrash.", "req": ["NFR-05"], "def": "DEF-10", "files": 4, "add": 33, "rem": 1, "tests": "TC-E3-04, 06", "before": "hits and misses only", "after": "hits, misses, evictions for 3 caches", "st": "b"}, {"h": "d49df7b", "d": "22 Nov", "k": "fix", "e": ["Team"], "t": "Deprecated date calls replaced", "why": "datetime.utcnow() is deprecated from Python 3.12 and filled the test log with warnings.", "req": ["NFR-07"], "def": "DEF-11", "files": 14, "add": 31, "rem": 31, "tests": "full suite", "before": "1,084 warnings", "after": "758 warnings", "st": "b"}, {"h": "6258a5f", "d": "22 Nov", "k": "test", "e": ["E1"], "t": "Failing test: sentence split after a two-letter word", "why": "Committed first, so the history shows the bug before the fix.", "req": ["FR-08"], "def": "DEF-12", "files": 2, "add": 40, "rem": 0, "tests": "TC-E1-11 (fails)", "before": "'Loved it.Dr.' is one sentence", "after": "test fails as expected", "st": "b"}, {"h": "a3601ad", "d": "22 Nov", "k": "fix", "e": ["E1"], "t": "Sentence splitter fixed", "why": "The rule needed 3 lowercase letters before a full stop; now 2. Gold labels re-aligned.", "req": ["FR-08"], "def": "DEF-12", "files": 5, "add": 31, "rem": 6, "tests": "TC-E1-11, gold alignment test", "before": "wrong sentence blurred", "after": "4 correct sentences", "st": "b"}, {"h": "0215c13", "d": "22 Nov", "k": "docs", "e": ["Team"], "t": "Runnable evidence scripts", "why": "API exchanges, algorithm traces and benchmarks that anyone can rerun.", "req": ["NFR-01", "NFR-02"], "def": "", "files": 21, "add": 2076, "rem": 0, "tests": "PT-01, PT-02, A01..A29", "before": "numbers only in notes", "after": "29 recorded API exchanges, benchmarks", "st": "b"}, {"h": "84e7bb7", "d": "22 Nov", "k": "docs", "e": ["Team"], "t": "Gate 3 evidence pack and traceability matrix", "why": "One place that links every requirement to code, commit and test.", "req": ["all"], "def": "", "files": 3, "add": 430, "rem": 0, "tests": "traceability.csv", "before": "links spread across notes", "after": "29 requirements traced", "st": "b"}, {"h": "081c57b", "d": "23 Nov", "k": "test", "e": ["E1", "E3"], "t": "Failing test: new TMDB releases do not show up", "why": "Users could not find films released after the last manual sync.", "req": ["FR-04", "FR-05"], "def": "DEF-13", "files": 2, "add": 168, "rem": 0, "tests": "TC-E1-12..14, TC-E3-07..08 (fail)", "before": "new film not found", "after": "test fails as expected", "st": "b"}, {"h": "22bacd1", "d": "23 Nov", "k": "fix", "e": ["E1", "E3"], "t": "Online lookup while typing and a 6-hour sync", "why": "Up to 3 new TMDB titles join the suggestions; the catalogue re-syncs every 6 hours.", "req": ["FR-04", "FR-05"], "def": "DEF-13", "files": 8, "add": 70, "rem": 8, "tests": "TC-E1-12..14, TC-E3-07..08", "before": "only films already synced", "after": "new releases found within seconds", "st": "b"}, {"h": "e0d5e76", "d": "28 Nov", "k": "perf", "e": ["E1"], "t": "Spoiler Shield 3.5x faster, thresholds by review length", "why": "Scoring in one pass, the recurrent layer off until it proves a gain, separate thresholds for short and long reviews.", "req": ["NFR-02", "FR-08"], "def": "", "files": 12, "add": 444, "rem": 77, "tests": "TC-E1-15..17, PT-02, AT-02", "before": "49.9 ms; 53.7% caught / 11.8% wrong", "after": "14.1 ms; 52.7% caught / 11.2% wrong", "st": "p"}, {"h": "170d43c", "d": "28 Nov", "k": "feat", "e": ["E1", "E3"], "t": "Optional AI second opinion (off by default)", "why": "Uncertain reviews can be checked by an outside AI that may only add blur; a moderator still decides.", "req": ["FR-08", "FR-11"], "def": "", "files": 8, "add": 527, "rem": 4, "tests": "11 tests in test_ai_judge.py", "before": "uncertain reviews wait for a moderator", "after": "same, plus an AI note when switched on", "st": "p"}], "d": [["DEF-07/08", "Hidden Unicode characters hid a spoiler", "E1", "TC-E1-06 found it: 'burn​ing tower' scored 0.15", "", "d9a8ecf", "risk 0.95, blurred", "TC-E1-06, 07, 09 pass"], ["DEF-09", "API answered 422, design says 400", "E4, E2", "TC-E2-05: a 9-character review returned 422", "", "c19b0c7", "400 with the field name", "TC-E2-05, TC-E4-06 pass"], ["DEF-10", "Caches could not show thrashing", "E3, E1", "TC-E3-04: no eviction count to read", "", "18d5554", "evictions on /health", "TC-E3-04, 06 pass"], ["DEF-11", "1,084 deprecation warnings", "Team", "full-suite log", "", "d49df7b", "758 warnings, behaviour unchanged", "full suite passes"], ["DEF-12", "'Loved it.Dr.' was one sentence", "E1", "TC-E1-11", "6258a5f", "a3601ad", "4 correct sentences", "TC-E1-11 and gold test pass"], ["DEF-13", "New TMDB releases never appeared", "E1, E3", "reported in the demo; TC-E1-12 written", "081c57b", "22bacd1", "new films found while typing", "TC-E1-12..14, TC-E3-07..08 pass"]], "o": [["E1 Search & Spoiler Matching", "Goureesh N Doddamani", "Ashutosh Kulkarni", 10, "app/dsa/, app/spoiler/, services/search.py, ml/", "p"], ["E2 Storage & Transaction", "Manish Singri", "Omkar Anantapur", 3, "app/models.py, db.py, workflow.py, audit.py", "p"], ["E3 Background Job Scheduler", "Ashutosh Kulkarni", "Manish Singri", 6, "scheduler/pool.py, services/jobs.py, clients/", "p"], ["E4 Client-Server Interaction", "Omkar Anantapur", "Goureesh N Doddamani", 3, "rbac.py, security.py, main.py, routers/, frontend/", "p"]], "gh": "https://github.com/LaGGod7/Cinelog/commit/"};
+const $=id=>document.getElementById(id);const C=DATA.c,D=DATA.d,O=DATA.o;
+const STN={b:'Built',p:'In progress',l:'Planned'};const st=s=>`<span class="bs ${s}">${STN[s]}</span>`;
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['tl','df','ow'].forEach(t=>$('p-'+t).style.display=t===b.dataset.t?'':'none')});
+let cur=0,ef='All',timer=null;
+$('ef').innerHTML=['All','E1','E2','E3','E4','Team'].map(e=>`<button data-e="${e}" class="${e==='All'?'on':''}">${e}</button>`).join('');
+document.querySelectorAll('#ef button').forEach(b=>b.onclick=()=>{ef=b.dataset.e;document.querySelectorAll('#ef button').forEach(x=>x.classList.toggle('on',x===b));rail()});
+const vis=i=>ef==='All'||C[i].e.includes(ef);
+function rail(){$('rail').innerHTML=C.map((c,i)=>`<div class="cm k-${c.k} ${i===cur?'on':''} ${vis(i)?'':'dim'}" data-i="${i}"><div class="dot">${c.k.slice(0,3)}</div><small>${c.h}</small><em>${c.d}</em></div>`).join('');
+ document.querySelectorAll('.cm').forEach(n=>n.onclick=()=>{stop();show(+n.dataset.i)})}
+function show(i){cur=i;rail();const c=C[i];
+ $('det').innerHTML=`<h2>${c.t} ${st(c.st)}</h2><p>${c.why}</p><div class="kv"><b>Commit</b><span><a href="${DATA.gh+c.h}" target="_blank" style="font:700 13px var(--mono)">${c.h}</a> · ${c.d} 2026 · ${c.k}</span>
+ <b>Engines</b><span>${c.e.map(e=>`<span class="chip">${e}</span>`).join('')}</span><b>Requirements</b><span>${c.req.map(r=>`<span class="chip g">${r}</span>`).join('')}${c.def?`<span class="chip r">${c.def}</span>`:''}</span>
+ <b>Change size</b><span>${c.files} files, <span style="color:#2f8f5b">+${c.add.toLocaleString()}</span> / <span style="color:#c0392b">&minus;${c.rem}</span> lines</span><b>Checked by</b><span>${c.tests}</span></div>
+ <div class="ba"><div class="bf">Before: ${c.before}</div><span>&rarr;</span><div class="af">After: ${c.after}</div></div>`;
+ const log=C.slice(0,i+1).filter((c,j)=>vis(j)).slice(-6).map(c=>`<span class="am">${c.h}</span> <span class="dim">${c.d}</span> ${c.k}(${c.e.join(',')}): ${c.t}${c.def?` <span class="no">(${c.def})</span>`:''}`).reverse().join('\n');
+ $('con').innerHTML=log+`\n<span class="ok">✓ ${C.slice(0,i+1).length} of ${C.length} code and evidence commits replayed/span>`}
+function stop(){clearInterval(timer);timer=null;$('go').innerHTML='&#9654; Replay history'}
+$('go').onclick=()=>{if(timer){stop();return}let order=C.map((c,i)=>i).filter(vis);let k=0;show(order[0]);$('go').innerHTML='&#9632; Stop';timer=setInterval(()=>{k++;if(k>=order.length){stop();return}show(order[k])},1700)};
+$('nx').onclick=()=>{stop();let order=C.map((c,i)=>i).filter(vis);let k=order.indexOf(cur);show(order[(k+1)%order.length])};
+rail();show(0);
+// defects
+let dcur=0,dt=null;
+$('dp').innerHTML=D.map((d,i)=>`<button data-i="${i}" class="${i?'':'on'}">${d[0]}</button>`).join('');
+document.querySelectorAll('#dp button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#dp button').forEach(x=>x.classList.toggle('on',x===b));dcur=+b.dataset.i;dshow(false)});
+function dshow(anim){const d=D[dcur];const steps=[['Found by',d[3]],['Failing test commit',d[4]?`<a href="${DATA.gh+d[4]}" target="_blank">${d[4]}</a>`:'test added with the fix'],['Fix commit',`<a href="${DATA.gh+d[5]}" target="_blank">${d[5]}</a>`],['Retest',d[7]]];
+ $('dflow').innerHTML=steps.map((s,i)=>`<div class="box ${anim?'':'on'}" id="db${i}"><h5>${s[0]}</h5><div>${s[1]}</div></div>`+(i<3?'<div class="ar">&rarr;</div>':'')).join('');
+ $('dwhy').innerHTML=`<b>${d[0]} · ${d[1]}</b> (${d[2]})<br>Result after the fix: ${d[6]}. ${st('b')}`;
+ clearInterval(dt);if(anim){let k=0;dt=setInterval(()=>{const el=$('db'+k);if(!el){clearInterval(dt);return}el.classList.add('on');k++},650)}}
+$('dgo').onclick=()=>dshow(true);dshow(false);
+// owners
+const mx=Math.max(...O.map(o=>o[3]));
+$('own').innerHTML='<tr><th>Engine</th><th>Owner</th><th>Checker</th><th>Commits</th><th>Main files</th><th>Sign-off</th></tr>'+O.map(o=>`<tr><td><b>${o[0]}</b></td><td>${o[1]}</td><td>${o[2]}</td><td style="min-width:110px"><div class="bar"><i style="width:${100*o[3]/mx}%;background:var(--tl)"></i></div><small>${o[3]} commits</small></td><td class="m" style="white-space:normal">${o[4]}</td><td>${st(o[5])}</td></tr>`).join('');
+</script></body></html>

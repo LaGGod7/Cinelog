@@ -1,0 +1,22 @@
+f6ad83f|2026-12-01|Portfolio S6: implementation records and Build History interactive page
+170d43c|2026-11-28|Optional AI second opinion for uncertain reviews (off by default)
+e0d5e76|2026-11-28|Spoiler Shield: 3.5x faster scan, per-length thresholds
+abf106b|2026-11-23|Portfolio: remove the Next actions table from the S4.6 readiness board
+c5c098a|2026-11-23|Portfolio: S4.1-S4.6 pages back in the original style, with build status
+b39b554|2026-11-23|Portfolio: S4.1-S4.6 interactive pages rebuilt from the sprint-2 code
+3008928|2026-11-23|docs(sprint2): deck and evidence updated for DEF-13 (193 tests, 7 defects)
+22bacd1|2026-11-23|fix(E1,E3): new TMDB releases show up in search and sync on a schedule (DEF-13)
+081c57b|2026-11-23|test(E1,E3): new TMDB releases do not show up (DEF-13, failing)
+55574e5|2026-11-22|chore: ignore the coverage data file
+0b855ea|2026-11-22|docs(sprint2): Sprint 2 Review deck; drop a screenshot that did not show its claim
+84e7bb7|2026-11-22|docs(sprint2): Gate 3 evidence pack and traceability matrix
+0215c13|2026-11-22|docs(sprint2): runnable evidence scripts and their outputs
+a3601ad|2026-11-22|fix(E1): split sentences after two-letter words with no space (DEF-12)
+6258a5f|2026-11-22|test(E1): sentence split after a two-letter word with no space (DEF-12, failing)
+d49df7b|2026-11-22|fix: replace deprecated datetime.utcnow() (DEF-11)
+18d5554|2026-11-22|feat(E3,E1): count LRU evictions and report cache stats on /health (DEF-10)
+c19b0c7|2026-11-22|fix(E4,E2): return 400 for invalid input, as the S4.3 design says (DEF-09)
+d9a8ecf|2026-11-22|fix(E1): normalise Unicode before the spoiler scan (DEF-07, DEF-08)
+d2608f6|2026-11-22|test(sprint2): add Gate 3 engine partial-test register TC-E1..TC-E4
+222c581|2026-11-15|Add CineLog source, models and docs; fix spoiler shield and search
+85a02e8|2026-09-28|Rename CineLog_Gate0_PPT (1).pptx to CineLog_Gate0_PPT.pptx

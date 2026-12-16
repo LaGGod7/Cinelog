@@ -1,0 +1,71 @@
+CineLog backend test run - 2026-12-01 - commit f6ad83f
+........................................................................ [ 34%]
+.....................................................................s.. [ 69%]
+................................................................         [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+Name                            Stmts   Miss  Cover
+---------------------------------------------------
+app/__init__.py                     0      0   100%
+app/audit.py                        6      0   100%
+app/clients/__init__.py             0      0   100%
+app/clients/ai_judge.py           118      4    97%
+app/clients/mailer.py              22      9    59%
+app/clients/tmdb.py                61      5    92%
+app/clients/wikipedia.py           38      1    97%
+app/config.py                      81      6    93%
+app/db.py                          55      3    95%
+app/dsa/__init__.py                 0      0   100%
+app/dsa/aho_corasick.py            72      2    97%
+app/dsa/feed.py                    24      0   100%
+app/dsa/inverted_index.py          98      9    91%
+app/dsa/lru.py                     64      8    88%
+app/dsa/trie.py                    58      1    98%
+app/gamification.py               126      2    98%
+app/main.py                       147     10    93%
+app/migrations.py                  37      0   100%
+app/models.py                     314      0   100%
+app/rbac.py                        68      0   100%
+app/routers/__init__.py             0      0   100%
+app/routers/admin.py               88     13    85%
+app/routers/auth.py               171     25    85%
+app/routers/browse.py              84      9    89%
+app/routers/club_insights.py      110      1    99%
+app/routers/clubs.py              292     42    86%
+app/routers/community.py          310     23    93%
+app/routers/critics.py            135      2    99%
+app/routers/diary.py              127     15    88%
+app/routers/films.py              130     18    86%
+app/routers/insights.py            85      0   100%
+app/routers/moderation.py         200     10    95%
+app/routers/notifications.py       29      0   100%
+app/routers/reviews.py            127     12    91%
+app/routers/social.py              70      4    94%
+app/scheduler/__init__.py           0      0   100%
+app/scheduler/pool.py             138      6    96%
+app/security.py                    82      6    93%
+app/services/__init__.py            0      0   100%
+app/services/ai_review.py          53      2    96%
+app/services/catalog.py            95      0   100%
+app/services/insights.py          149      2    99%
+app/services/jobs.py              131     25    81%
+app/services/notifications.py       8      0   100%
+app/services/online.py             67      6    91%
+app/services/polls.py              26      0   100%
+app/services/recommend.py         111      7    94%
+app/services/reviews.py            61      8    87%
+app/services/search.py             56      1    98%
+app/spa.py                         40      2    95%
+app/spoiler/__init__.py             0      0   100%
+app/spoiler/dl.py                  47     34    28%
+app/spoiler/ml.py                 101      1    99%
+app/spoiler/retrieval.py           95      3    97%
+app/spoiler/rnn.py                140      3    98%
+app/spoiler/semantic.py           104      4    96%
+app/spoiler/shield.py             301     16    95%
+app/spoiler/text.py                58      3    95%
+app/spoiler/wordlist.py            42      1    98%
+app/workflow.py                    30      2    93%
+---------------------------------------------------
+TOTAL                            5282    366    93%
+207 passed, 1 skipped in 92.61s (0:01:32)

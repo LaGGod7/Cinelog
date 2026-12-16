@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineLog Improvement Lab</title><style>
+*{box-sizing:border-box}
+:root{--ink:#111c26;--mut:#4a5a68;--line:#dfe5ea;--bg:#f5f7f9;--stage:#eef1f4;--or:#d9480f;--tl:#0f766e;--tlbg:#e6f6f4;--gr:#2f8f5b;--grbg:#e7f5ec;--rd:#c0392b;--rdbg:#fdecea;--am:#b7791f;--ambg:#fdf4e1;--pu:#6d4fc2;--con:#14212b;
+--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:Consolas,"SF Mono",ui-monospace,Menlo,monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);padding:18px}
+.wrap{max-width:980px;margin:auto}
+h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+h1 b{color:var(--or);font-size:32px;font-weight:800}
+.lead{margin:6px 0 14px;color:#2c3a47}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}
+.tabs button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font:600 14.5px var(--sans);color:var(--ink);cursor:pointer;white-space:nowrap}
+.tabs button i{font:700 12px var(--mono);color:var(--or);font-style:normal;margin-right:6px}
+.tabs button.on{background:var(--con);color:#fff;border-color:var(--con)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:20px;font-weight:800}
+.card p{margin:0 0 10px;color:#2c3a47}
+.lab{font:700 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:14px 0 8px}
+.chip{display:inline-block;font:700 11.5px var(--mono);border:1.5px solid #5bb8ae;background:var(--tlbg);color:var(--tl);border-radius:999px;padding:2px 9px;margin:0 5px 5px 0}
+.chip.r{border-color:#e08a7d;background:var(--rdbg);color:var(--rd)}
+.chip.g{border-color:#cfd6dd;background:#f1f3f5;color:var(--mut)}
+.stage{background:var(--stage);border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 12px;align-items:center}
+.play{background:var(--or);color:#fff;border:0;border-radius:9px;padding:9px 16px;font:700 15px var(--sans);cursor:pointer}
+.sec{background:#fff;color:var(--ink);border:1.5px solid var(--con);border-radius:9px;padding:8px 15px;font:600 15px var(--sans);cursor:pointer}
+.con{background:var(--con);color:#dfe8ef;border-radius:12px;padding:12px 14px;font:13.5px/1.6 var(--mono);min-height:96px;white-space:pre-wrap;word-break:break-word}
+.con .ok{color:#7fe0a6}.con .no{color:#ff9f8e}.con .am{color:#ffd27a}.con .dim{color:#8fa1b0}
+.req{border-left:3px solid #cfd6dd;padding:4px 0 4px 12px;margin:8px 0;transition:.3s}
+.req b{font:700 13px var(--mono);margin-right:6px}
+.req.hit{border-left-color:var(--or);background:#fff4ee}
+.pick{display:flex;flex-wrap:wrap;gap:7px}
+.pick button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font:600 13.5px var(--sans);color:var(--ink);cursor:pointer}
+.pick button.on{background:var(--con);color:#fff;border-color:var(--con)}
+.pick.m button{border-radius:9px;font:700 12.5px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+td.m{font:700 13px var(--mono);white-space:nowrap}
+.k{display:inline-block;font:700 10.5px var(--mono);border-radius:5px;padding:1px 6px;margin-right:3px;color:#fff}
+.PK{background:var(--con)}.FK{background:var(--tl)}.UQ{background:var(--pu)}.CK{background:var(--am)}.TR{background:var(--or)}
+.foot{color:var(--mut);font-size:13px;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.two{grid-template-columns:1fr}body{padding:12px}h1{font-size:21px}h1 b{font-size:27px}}
+
+.gates{display:flex;align-items:stretch;gap:0;min-width:500px;position:relative}
+.node{flex:1 1 0;min-width:0;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 5px;text-align:center;transition:.25s;position:relative;z-index:1}
+.node b{display:block;font-size:13.5px}.node small{display:block;color:var(--mut);font-size:11.5px;line-height:1.3}
+.node em{display:block;font:700 11.5px var(--mono);font-style:normal;margin-top:6px;color:var(--mut);min-height:16px}
+.node.pass{border-color:var(--gr);background:var(--grbg)}.node.pass em{color:var(--gr)}
+.node.fail{border-color:var(--rd);background:var(--rdbg)}.node.fail em{color:var(--rd)}
+.node.skip{opacity:.38}
+.arr{flex:none;width:14px;display:flex;align-items:center;justify-content:center;color:#9aa7b3;font-weight:700}
+.st{display:inline-block;font:800 14px var(--mono);border-radius:7px;padding:3px 10px;color:#fff;margin-bottom:8px}
+.s2{background:var(--gr)}.s4{background:var(--rd)}.s5{background:var(--pu)}.s0{background:#9aa7b3}
+.why{margin-top:12px;border-left:3px solid var(--or);background:#fff4ee;padding:8px 12px;border-radius:0 8px 8px 0;min-height:42px}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 16px;min-width:90px;text-align:center}.tile b{display:block;font:800 22px var(--sans)}.tile b.o{color:var(--or)}.tile small{color:var(--mut);font-size:12.5px}.spd{display:inline-flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden}.spd button{background:#fff;border:0;border-right:1px solid var(--line);padding:8px 13px;font:600 14px var(--sans);cursor:pointer;color:var(--ink)}.spd button:last-child{border-right:0}.spd button.on{background:var(--con);color:#fff}.fly{color:var(--or);font-weight:600;font-size:14px}.node.now{border-color:var(--or);box-shadow:0 0 0 3px #ffd9c7}.node.now em{color:var(--or)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.rq{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 8px;cursor:pointer;transition:.15s}
+.rq b{font:700 12.5px var(--mono);color:var(--or);display:block}.rq small{font-size:12px;color:var(--mut);line-height:1.25;display:block}
+.rq.on{background:var(--con);border-color:var(--con)}.rq.on b{color:#ffb38a}.rq.on small{color:#dfe8ef}
+.flow{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr;gap:4px;align-items:stretch;min-width:600px}
+.box{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;opacity:.35;transition:.35s}
+.box.on{opacity:1;border-color:var(--tl);background:var(--tlbg)}
+.box h5{margin:0 0 5px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.box div{font:700 12.5px var(--mono);line-height:1.5;word-break:break-word}
+.ar{display:flex;align-items:center;justify-content:center;color:#9aa7b3;font-weight:700}
+.tl{position:relative;margin:6px 0 0 8px;padding-left:22px;border-left:3px solid var(--line)}
+.ev{position:relative;margin-bottom:14px}
+.ev:before{content:"";position:absolute;left:-31px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--tl);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--tl)}
+.ev.todo:before{background:#fff;box-shadow:0 0 0 1.5px var(--or)}
+.ev b{font:700 12.5px var(--mono);color:var(--or);margin-right:8px}.ev small{display:block;color:var(--mut)}
+.stt{display:inline-block;font:700 11px var(--mono);border-radius:999px;padding:1px 9px}
+.stt.w{background:var(--ambg);color:var(--am);border:1px solid #e3c98d}.stt.n{background:#f1f3f5;color:var(--mut);border:1px solid #cfd6dd}
+@media(max-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+.bs{display:inline-block;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:2px 10px;border:1.5px solid currentColor;margin:0 6px 4px 0;white-space:nowrap;vertical-align:1px}
+.bs.b{color:#2f8f5b}.bs.p{color:#b7791f}.bs.l{color:#1d6fb8}.bs.f{color:#c0392b}
+.hy{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.hc{border:2px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;background:#fff;transition:.2s}
+.hc b{font:800 13px var(--mono);color:var(--con)}.hc p{margin:4px 0 0;font-size:13px;line-height:1.35}
+.hc.on{border-color:var(--con);box-shadow:0 6px 18px rgba(20,33,43,.12)}
+.hc.ok{border-top:5px solid #2f8f5b}.hc.pt{border-top:5px solid #b7791f}.hc.op{border-top:5px solid #9aa7b3}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.meter{height:12px;border-radius:6px;background:var(--stage);overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;transition:width .8s}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;margin-left:8px}.seg button{border:0;background:#fff;padding:6px 14px;font:700 13px var(--sans);cursor:pointer}.seg button.on{background:var(--con);color:#fff}
+.gr{display:grid;grid-template-columns:170px 1fr 70px;gap:8px 12px;align-items:center;font-size:14px;margin:8px 0}
+.gb{height:22px;border-radius:6px;background:var(--stage);overflow:hidden;display:flex}.gb i{display:block;height:100%;transition:width .8s}
+.thr{position:relative;height:34px;border-radius:8px;background:linear-gradient(90deg,#e6f4ec 0%,#fdf3e1 50%,#fbe3df 100%);margin:10px 0 22px}
+.thr u{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;transition:left .8s}.thr u span{position:absolute;top:38px;left:-30px;width:66px;text-align:center;font:700 11px var(--mono)}
+.ba2{display:grid;grid-template-columns:230px 1fr 90px;gap:8px 12px;align-items:center;font-size:14px;margin:9px 0}
+.pair{display:grid;gap:4px}.pair .gb{height:14px}
+@media(max-width:700px){.hy{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.gr,.ba2{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<h1><b>CineLog</b> Improvement lab</h1>
+<p class="lead">How we diagnosed and improved the Spoiler Shield after Sprint 2 tests PT-02 and AT-02 failed. The <b>Diagnosis board</b> walks through each hypothesis, how it was checked and how sure we are of the cause. The <b>Threshold explorer</b> shows why one blur threshold failed short and long reviews. <b>Before and after</b> puts the same tests side by side. The speed problem is fixed; accuracy is better for short reviews but still below target.</p>
+<div class="tiles"><div class="tile"><b>49.9→14.1</b><small>ms per review</small></div><div class="tile"><b>22.6→43.3%</b><small>short-review spoilers caught</small></div><div class="tile"><b>12.0→11.2%</b><small>clean wrongly blurred</small></div><div class="tile"><b class="o">52.7%</b><small>caught, target 85%</small></div></div>
+<div class="tabs" id="tabs"><button data-t="dg" class="on"><i>01</i>Diagnosis board</button><button data-t="th"><i>02</i>Threshold explorer</button><button data-t="ba"><i>03</i>Before and after</button></div>
+
+<div id="p-dg" class="card">
+<h2>Diagnosis board</h2><p>Discrepancy: <span class="chip r">PT-02</span> 49.9 ms against 20 ms and <span class="chip r">AT-02</span> 53.7% caught / 12.0% wrongly blurred against 85% / 10%. Pick a hypothesis or play the investigation.</p>
+<div class="hy" id="hy"></div>
+<div class="steps" id="steps"></div>
+<div class="btns"><button class="play" id="go">&#9654; Play investigation</button></div>
+</div>
+
+<div id="p-th" class="card" style="display:none">
+<h2>Threshold explorer</h2><p>Pick a review length and switch between the old single threshold and the new per-length thresholds. Scores to the right of the red mark are blurred; between the amber and red marks they go to moderators. Results are on 1,254 test reviews from films never used for tuning.</p>
+<div class="pick" id="lp"></div>
+<div style="margin:12px 0 4px"><b>Thresholds</b><span class="seg" id="seg"><button data-v="0" class="on">Before</button><button data-v="1">After</button></span></div>
+<div class="thr" id="thr"><u id="ulo" style="background:#b7791f"><span style="color:#b7791f">moderators</span></u><u id="uhi" style="background:#c0392b"><span style="color:#c0392b">blur</span></u></div>
+<div id="gr"></div>
+<div class="why" id="twhy"></div>
+</div>
+
+<div id="p-ba" class="card" style="display:none">
+<h2>Before and after</h2><p>The same tests, before the change (22 Nov) and after commit e0d5e76 (28 Nov). Grey is before, coloured is after; the black mark is the target where there is one.</p>
+<div id="ba"></div>
+<div class="btns"><button class="play" id="bgo">&#9654; Animate</button></div>
+<p style="margin-top:10px">Tests that prove the change: <span class="chip g">TC-E1-15</span> same scores from one pass, <span class="chip g">TC-E1-16</span> thresholds follow length, <span class="chip g">TC-E1-17</span> RNN off without proven gain. Full suite: 207 passed.</p>
+</div>
+<div class="foot">CineLog · Mini Project, Theme 01 · Role based management · Guide: Prof. Vijay B · Source: commit e0d5e76, backend/logs/eval_real_reviews.txt and eval_real_reviews_after.txt, length_analysis.txt, train_rnn.txt, adversarial logs, benchmarks of 22 Nov and 01 Dec 2026.</div>
+</div>
+<script>const DATA={"H": [["H1", "The RNN layer costs time and adds little", "Compare AUC with and without the RNN, 95% bootstrap interval for the gain; time the layer", "ML alone 0.825, RNN alone 0.756, blend 0.824. Gain interval −0.005 to +0.004. About 25 ms per review", "Confirmed", 90, "RNN weight set to 0 unless its gain interval is above zero"], ["H2", "The ML layer repeats work for every sentence", "Read the code path and time one review: one model call for the review plus one per sentence", "About 36 ms of each scan was spent here. A one-pass version gives the same scores in about 5 ms (TC-E1-15)", "Confirmed", 92, "predict_review(): one call for the review and all its sentences"], ["H3", "One blur threshold does not suit short and long reviews", "Score 2,272 reviews on validation films, split by 1–6, 7–17, 18+ sentences", "Clean wrongly blurred 3.9% / 9.2% / 29.5%. Spoilers caught 22.6% / 43.1% / 73.6%", "Confirmed, partly fixed", 75, "Thresholds per length group, tuned on validation films"], ["H4", "Some 'spoiler' labels are not real spoilers", "Compare the dataset flag with sentence labels written from each plot (268 reviews)", "127 of 208 flagged reviews have no sentence that really gives the plot away", "Likely", 55, "Not corrected yet: re-labelling by two members planned"], ["H5", "The semantic plot model is the main time cost", "Time it on its own after H1 and H2 are fixed", "Not measured yet", "Open", 0, "Planned: time it alone, try a smaller int8 model"]], "L": [["1–6 sentences", 236, 232, [22.6, 12.9, 3.9, 4.9], [43.3, 26.7, 7.4, 7.9], [0.63, 0.63], [0.49, 0.37]], ["7–17 sentences", 706, 708, [43.1, 15.7, 9.2, 6.9], [41.6, 15.6, 8.3, 6.5], [0.63, 0.63], [0.66, 0.53]], ["18+ sentences", 312, 314, [73.6, 13.2, 29.5, 16.4], [68.2, 9.3, 23.8, 12.4], [0.63, 0.63], [0.68, 0.6]], ["All reviews", 1254, 1254, [53.7, 14.4, 12.0, 8.3], [52.7, 14.1, 11.2, 8.0], null, null]], "BA": [["Scan time, average", "49.9 ms", "14.1 ms", 49.9, 14.1, 20, "low", "Met"], ["Scan time, slowest 5%", "81.9 ms", "23.1 ms", 81.9, 23.1, null, "low", "Better"], ["Spoiler reviews blurred", "53.7%", "52.7%", 53.7, 52.7, 85, "high", "Not met"], ["Clean reviews wrongly blurred", "12.0%", "11.2%", 12.0, 11.2, 10, "low", "Not met"], ["Short reviews: spoilers caught", "22.6%", "43.3%", 22.6, 43.3, null, "high", "Better"], ["Long reviews: clean wrongly blurred", "29.5%", "23.8%", 29.5, 23.8, null, "low", "Better"], ["Tricky set A: clean wrongly blurred", "0 of 34", "2 of 34", 0, 5.9, null, "low", "Worse"]]};
+const $=id=>document.getElementById(id);const {H,L,BA}=DATA;
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['dg','th','ba'].forEach(t=>$('p-'+t).style.display=t===b.dataset.t?'':'none');if(b.dataset.t==='ba')bAnim();if(b.dataset.t==='th')tShow()});
+const cls=v=>v.startsWith('Confirmed')?(v.includes('partly')?'pt':'ok'):v==='Likely'?'pt':'op';
+const bsc=v=>v==='Confirmed'?'b':v==='Open'?'l':'p';
+let hc=0,tm=[];
+$('hy').innerHTML=H.map((h,i)=>`<div class="hc ${cls(h[4])}" data-i="${i}"><b>${h[0]}</b><p>${h[1]}</p></div>`).join('');
+document.querySelectorAll('.hc').forEach(n=>n.onclick=()=>{stop();hShow(+n.dataset.i,false)});
+function hShow(i,a){hc=i;document.querySelectorAll('.hc').forEach((n,j)=>n.classList.toggle('on',j===i));const h=H[i];
+ const st=[['Check',h[2]],['Finding',h[3]],['Cause confidence',`<span class="bs ${bsc(h[4])}">${h[4]}</span><div class="meter"><i id="mt" style="width:${a?0:h[5]}%;background:${h[5]>=80?'#2f8f5b':h[5]>0?'#b7791f':'#9aa7b3'}"></i></div><small>${h[5]?h[5]+'%':'not measured'}</small>`],['Correction',h[6]]];
+ $('steps').innerHTML=st.map((s,k)=>`<div class="box ${a?'':'on'}" id="sb${k}"><h5>${s[0]}</h5><div>${s[1]}</div></div>`).join('');
+ if(a){st.forEach((s,k)=>tm.push(setTimeout(()=>{$('sb'+k).classList.add('on');if(k===2)$('mt').style.width=h[5]+'%'},300+k*600)))}}
+function stop(){tm.forEach(clearTimeout);tm=[];$('go').innerHTML='&#9654; Play investigation'}
+$('go').onclick=()=>{if(tm.length){stop();return}$('go').innerHTML='&#9632; Stop';H.forEach((h,i)=>tm.push(setTimeout(()=>hShow(i,true),i*3000)));tm.push(setTimeout(stop,H.length*3000))};
+hShow(0,false);
+// thresholds
+let lg=0,mode=0;
+$('lp').innerHTML=L.map((l,i)=>`<button data-i="${i}" class="${i?'':'on'}">${l[0]}</button>`).join('');
+document.querySelectorAll('#lp button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lp button').forEach(x=>x.classList.toggle('on',x===b));lg=+b.dataset.i;tShow()});
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));mode=+b.dataset.v;tShow()});
+function tShow(){const l=L[lg],r=mode?l[4]:l[3],t=mode?l[6]:l[5];
+ $('thr').style.display=t?'':'none';
+ if(t){$('ulo').style.left=(t[1]*100)+'%';$('uhi').style.left=(t[0]*100)+'%';$('ulo').querySelector('span').textContent='mods '+t[1].toFixed(2);$('uhi').querySelector('span').textContent='blur '+t[0].toFixed(2)}
+ const rows=[['Spoilers blurred',r[0],'#2f8f5b',85,'high'],['Spoilers to moderators',r[1],'#b7791f',null],['Clean wrongly blurred',r[2],'#c0392b',10,'low'],['Clean to moderators',r[3],'#9aa7b3',null]];
+ $('gr').innerHTML=rows.map(x=>`<div class="gr"><div>${x[0]}</div><div class="gb"><i style="width:${x[1]}%;background:${x[2]}"></i></div><div><b>${x[1]}%</b></div></div>`).join('');
+ const o=l[3],n=l[4];
+ $('twhy').innerHTML=lg===3?`<b>All reviews</b>: the change mostly moved errors between groups; overall caught ${o[0]}% → ${n[0]}%, wrongly blurred ${o[2]}% → ${n[2]}%. Target 85% / 10% is still not met.`:
+  `<b>${l[0]}</b> (${mode?l[2]:l[1]} test reviews). Old threshold 0.63 for every length; new blur threshold ${l[6][0].toFixed(2)}. Spoilers blurred ${o[0]}% → ${n[0]}%, clean wrongly blurred ${o[2]}% → ${n[2]}%.`}
+// before/after
+$('ba').innerHTML=BA.map((b,i)=>{const mx=Math.max(b[3],b[4],b[5]||0)*1.15||1;const good=b[7]==='Met'||b[7]==='Better';
+ return `<div class="ba2"><div><b>${b[0]}</b><br><small style="color:var(--mut)">${b[1]} → ${b[2]}</small></div><div class="pair" style="position:relative"><div class="gb"><i id="bb${i}" data-w="${100*b[3]/mx}" style="width:0;background:#c3ccd4"></i></div><div class="gb"><i id="ba${i}" data-w="${100*b[4]/mx}" style="width:0;background:${good?'#2f8f5b':'#c0392b'}"></i></div>${b[5]?`<u style="position:absolute;top:-3px;bottom:-3px;width:3px;background:#14212b;left:${100*b[5]/mx}%"></u>`:''}</div><div><span class="bs ${good?'b':'f'}">${b[7]}</span></div></div>`}).join('');
+function bAnim(){BA.forEach((b,i)=>{['bb','ba'].forEach(p=>{const e=$(p+i);e.style.width='0';setTimeout(()=>e.style.width=e.dataset.w+'%',80+i*120+(p==='ba'?300:0))})})}
+$('bgo').onclick=bAnim;tShow();
+</script></body></html>
