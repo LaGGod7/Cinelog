@@ -1,0 +1,25 @@
+# HTTPS for the Docker setup:   docker compose -f docker-compose.yml -f docker-compose.https.yml up --build
+# Then open https://localhost (or https://your-domain with CINELOG_DOMAIN=your-domain in .env).
+# Not run in the build environment (no Docker daemon there); the same settings were checked with uvicorn's own TLS,
+# see backend/logs/https_check.txt.
+services:
+  backend:
+    environment:
+      COOKIE_SECURE: "true"
+      FORCE_HTTPS: "true"
+      CORS_ORIGINS: https://${CINELOG_DOMAIN:-localhost}
+      FRONTEND_URL: https://${CINELOG_DOMAIN:-localhost}
+      GOOGLE_REDIRECT_URI: https://${CINELOG_DOMAIN:-localhost}/api/auth/google/callback
+  frontend:
+    ports: !reset []
+  caddy:
+    image: caddy:2-alpine
+    ports: ["80:80", "443:443"]
+    environment:
+      CINELOG_DOMAIN: ${CINELOG_DOMAIN:-localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [frontend]
+volumes:
+  caddy_data:

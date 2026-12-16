@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest
+pytest-cov
+# Sprint 3 test tools (load test, browser checks, local HTTPS certificate)
+locust
+playwright        # then once: python -m playwright install chromium
+cryptography
