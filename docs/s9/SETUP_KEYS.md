@@ -52,3 +52,16 @@ None of these keys may be committed: `.env` is git-ignored.
 4. Sign out, use "Forgot your password?" with a real address. The outbox row in Admin > Mailbox turns `sent`
    (instead of `logged`) and the e-mail arrives.
 5. Evidence for FR-15 ("delivered within 5 minutes"): the e-mail's received time next to the outbox row's time.
+
+## Wikipedia plot retrieval
+
+The backend uses a descriptive User-Agent with the public project URL by default.
+Optionally set `WIKIPEDIA_CONTACT` to a real project contact address or website.
+Wikipedia does not need an API key. Requests are serialized and spaced apart;
+HTTP 403 stops further requests until the process is restarted after resolving
+the restriction, and temporary server/rate-limit errors do not mark a plot as absent.
+Do not bypass Wikimedia restrictions.
+
+After correcting a past lookup failure, reset only missing plots' checked flag
+on a backed-up database while the site is stopped, then sync gradually.
+
