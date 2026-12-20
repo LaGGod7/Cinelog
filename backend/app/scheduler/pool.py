@@ -67,6 +67,16 @@ class BoundedPriorityQueue:
         self._slots.release()
         return item.job
 
+    def promote(self, job: Job) -> None:
+        """Move an existing queued plot job ahead of background jobs without duplication."""
+        with self._mutex:
+            job.priority = USER
+            for item in self._heap:
+                if item.job is job:
+                    item.priority = USER
+                    heapq.heapify(self._heap)
+                    break
+
     def __len__(self) -> int:
         with self._mutex:
             return len(self._heap)

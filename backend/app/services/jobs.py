@@ -136,8 +136,41 @@ def fetch_plot_job(app, film_id: int) -> None:
             f.plot_checked = True
 
 
-def submit_plot_fetch(app, film_id: int) -> None:
-    app.state.pool.submit(Job(f"plot:{film_id}", lambda: fetch_plot_job(app, film_id), BATCH, max_retries=2))
+_plot_lock = threading.Lock()
+
+
+def submit_plot_fetch(app, film_id: int, priority: int = BATCH) -> None:
+    # A film can be discovered by sync, autocomplete, and repeated page views.
+    # Keep one pending job and boost it if a user actually opens the film.
+    st = app.state
+    with _plot_lock:
+        if not hasattr(st, "plot_jobs"):
+            st.plot_jobs = {}
+        old = st.plot_jobs.get(film_id)
+        if old is not None:
+            if priority == USER:
+                st.pool.queue.promote(old)
+            return
+
+        def done(_res=None):
+            with _plot_lock:
+                if st.plot_jobs.get(film_id) is job:
+                    st.plot_jobs.pop(film_id, None)
+
+        def run():
+            try:
+                return fetch_plot_job(app, film_id)
+            except Exception:
+                if job.attempts >= job.max_retries:
+                    done()
+                raise
+
+        job = Job(f"plot:{film_id}", run, BATCH, max_retries=2, on_done=done)
+        st.plot_jobs[film_id] = job
+        # Submit as BATCH to keep a full queue from blocking the web request.
+        st.pool.submit(job)
+        if priority == USER:
+            st.pool.queue.promote(job)
 
 
 def sync_catalog(app, pages: int = 5) -> dict:

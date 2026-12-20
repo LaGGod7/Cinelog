@@ -120,5 +120,5 @@ def prepare_film(app, film_id: int) -> bool:
                 # Summary stays usable; a later visit can retry the details.
                 log.warning("TMDB details %s failed: %s", tid, exc)
         if needs_plot:
-            jobs.submit_plot_fetch(app, film_id)
+            jobs.submit_plot_fetch(app, film_id, priority=jobs.USER)
     return changed
