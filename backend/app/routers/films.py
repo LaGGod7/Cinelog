@@ -11,7 +11,7 @@ from ..audit import audit
 from ..models import (AspectRating, CriticPick, DiaryEntry, Film, FilmPlot, Review, SpoilerTerm, User, UserRole, WatchlistItem)
 from ..rbac import get_db, require_perm, user_optional
 from ..services.catalog import film_dict, set_plot
-from ..services.online import find_online
+from ..services.online import find_online, prepare_film
 from ..services.reviews import review_view
 from .critics import picks_for_film, rating_split
 
@@ -56,7 +56,9 @@ def search(request: Request, q: str = "", genre: Optional[str] = None, cast: Opt
 
 
 @router.get("/films/{film_id}")
-def film_detail(film_id: int, db: Session = Depends(get_db), user: Optional[User] = Depends(user_optional)):
+def film_detail(film_id: int, request: Request, db: Session = Depends(get_db), user: Optional[User] = Depends(user_optional)):
+    if prepare_film(request.app, film_id):
+        db.rollback()  # use a fresh read snapshot after hydration
     f = db.get(Film, film_id)
     if f is None:
         raise HTTPException(404, "film not found")
