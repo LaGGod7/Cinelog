@@ -1,6 +1,7 @@
 """Fetch a film's plot section from Wikipedia (CC BY-SA) to use as RAG context for new films."""
 from __future__ import annotations
 
+import os
 import re
 from typing import List, Optional
 
@@ -24,14 +25,20 @@ def extract_plot(wikitext_extract: str) -> str:
 
 class WikipediaClient:
     def __init__(self, client: Optional[httpx.Client] = None) -> None:
-        self.http = client or httpx.Client(timeout=15, headers={"User-Agent": "CineLog/1.0 (student project)"})
+        contact = os.getenv("WIKIPEDIA_CONTACT") or "https://github.com/LaGGod7/Cinelog"
+        self.http = client or httpx.Client(
+            timeout=20,
+            headers={"User-Agent": f"CineLogBot/1.0 ({contact})", "Accept-Encoding": "gzip"},
+        )
 
     def _extract(self, title: str) -> str:
         r = self.http.get(API, params={"action": "query", "prop": "extracts", "explaintext": 1,
                                        "exsectionformat": "wiki", "redirects": 1, "titles": title, "format": "json"})
-        if r.status_code != 200:
-            return ""
-        pages = r.json().get("query", {}).get("pages", {})
+        r.raise_for_status()
+        data = r.json()
+        if "error" in data:
+            raise RuntimeError(f"Wikipedia API error: {data['error']}")
+        pages = data.get("query", {}).get("pages", {})
         for p in pages.values():
             if "missing" in p:
                 continue

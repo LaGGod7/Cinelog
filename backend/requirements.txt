@@ -8,9 +8,9 @@ httpx>=0.27
 websockets>=12
 numpy
 scipy
-scikit-learn
+scikit-learn==1.9.1
 pandas
 joblib
 psycopg[binary]>=3.1   # only needed for PostgreSQL
 onnxruntime      # semantic plot matching (a 23 MB sentence encoder); the layer switches itself off if these are missing
-tokenizers
+tokenizers>=0.20,<1.0
