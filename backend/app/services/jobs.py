@@ -117,15 +117,23 @@ def _send_email(app, outbox_id: int) -> None:
 
 
 def fetch_plot_job(app, film_id: int) -> None:
+    # Never hold SQLite's write lock while waiting for Wikipedia.
+    with app.state.db.session(readonly=True) as s:
+        f = s.get(Film, film_id)
+        if f is None or f.plot_checked:
+            return
+        title, year = f.title, f.year
+    if app.state.wiki is None:
+        return
+    text = app.state.wiki.plot_for(title, year)
     with app.state.db.session() as s:
         f = s.get(Film, film_id)
         if f is None or f.plot_checked:
             return
-        text = app.state.wiki.plot_for(f.title, f.year) if app.state.wiki else ""
         if text:
             set_plot(s, f, text, "wikipedia")
         else:
-            f.plot_checked = True  # looked, nothing found: don't hammer Wikipedia
+            f.plot_checked = True
 
 
 def submit_plot_fetch(app, film_id: int) -> None:

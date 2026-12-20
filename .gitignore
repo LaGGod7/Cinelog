@@ -23,3 +23,6 @@ backend/logs/npm*.txt
 
 # local TLS key and certificate (scripts/make_dev_cert.py)
 backend/certs/
+
+# Local upgrade backups (may contain local configuration)
+cinelog-speed-backup-*/
